@@ -35,7 +35,7 @@
     "overrides": {
         "@xmldom/xmldom": "0.9.12",
         "katex": "0.18.11",
-        "minimatch": "11.0.5"
+        "minimatch": "11.0.10"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
