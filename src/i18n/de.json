@@ -132,9 +132,9 @@
         },
         "openSource": {
             "midnight": {
-                "type": "Desktop-App",
-                "preview": "Übersicht in Midnight",
-                "description": "Lokale Buchhaltung für Freelancer und Selbstständige in Deutschland: Rechnungen inklusive E-Rechnung (ZUGFeRD/XRechnung) und LaTeX-PDFs, Belege, Zeiterfassung, EÜR und Steuerschätzung. Alle Daten bleiben lokal in SQLite, ein integrierter MCP-Server macht die App für KI-Assistenten steuerbar."
+                "type": "Desktop- und Android-Apps",
+                "preview": "Midas und Midnight nebeneinander",
+                "description": "Lokale Apps für Finanzen und Buchhaltung. Midas verwaltet Konten, Ausgaben und Depot, Midnight Rechnungen, Zeiterfassung und Steuerschätzung für Freelancer. Alle Daten bleiben lokal, ein MCP-Server macht beide für KI-Assistenten steuerbar."
             },
             "vortix": {
                 "type": "CLI-Tool",

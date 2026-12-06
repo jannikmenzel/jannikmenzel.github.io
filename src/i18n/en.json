@@ -132,9 +132,9 @@
         },
         "openSource": {
             "midnight": {
-                "type": "Desktop app",
-                "preview": "Overview in Midnight",
-                "description": "Local bookkeeping for freelancers and the self-employed in Germany: invoices including e-invoicing (ZUGFeRD/XRechnung) and LaTeX PDFs, receipts, time tracking, cash-basis accounting and tax estimates. All data stays local in SQLite, and a built-in MCP server lets AI assistants operate the app."
+                "type": "Desktop and Android apps",
+                "preview": "Midas and Midnight side by side",
+                "description": "Local apps for personal finance and bookkeeping. Midas tracks accounts, spending and investments, Midnight handles invoices, time tracking and tax estimates for freelancers. All data stays local, and an MCP server lets AI assistants operate both."
             },
             "vortix": {
                 "type": "CLI tool",

@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { getLangFromUrl, t } from "../../i18n/ui";
-import midnightOverview from "../../images/projects/midnight-overview.webp";
+import midOverview from "../../images/projects/mid-overview.webp";
 import sveltiaEditor from "../../images/projects/sveltia-editor.webp";
 
 interface Props {
@@ -14,7 +14,7 @@ const lang = getLangFromUrl(Astro.url);
 const liftClass = "shadow-md ring-1 ring-border";
 const screenshotSizes = "(min-width: 1024px) 22rem, (min-width: 768px) 45vw, 90vw";
 
-const windowClass = `dark flex aspect-[16/10] w-full flex-col bg-backgroundAlt ${liftClass}`;
+const windowClass = `dark flex aspect-[32/17] w-full flex-col bg-backgroundAlt ${liftClass}`;
 const terminalClass =
     "flex-1 overflow-hidden px-3 py-2.5 font-mono text-[0.625rem] leading-[1.5] text-background-foreground sm:text-[0.6875rem] lg:text-[0.625rem] xl:text-[0.6875rem]";
 
@@ -35,12 +35,13 @@ const vortixCategories = [
     {
         id === "midnight" && (
             <Image
-                src={midnightOverview}
+                src={midOverview}
                 alt={t(lang, "projects.openSource.midnight.preview")}
                 width={640}
+                height={340}
                 widths={[320, 640, 960]}
                 sizes={screenshotSizes}
-                class:list={["h-auto w-full", liftClass]}
+                class:list={["aspect-[32/17] w-full object-cover", liftClass]}
                 loading="lazy"
             />
         )
@@ -83,9 +84,11 @@ const vortixCategories = [
                 src={sveltiaEditor}
                 alt={t(lang, "projects.openSource.sveltiaRbac.preview")}
                 width={640}
+                height={340}
+                position="top"
                 widths={[320, 640, 960]}
                 sizes={screenshotSizes}
-                class:list={["h-auto w-full", liftClass]}
+                class:list={["aspect-[32/17] w-full object-cover object-top", liftClass]}
                 loading="lazy"
             />
         )

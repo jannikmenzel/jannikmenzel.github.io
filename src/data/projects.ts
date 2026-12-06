@@ -18,11 +18,11 @@ export interface OpenSourceProject {
 export const openSourceProjects: OpenSourceProject[] = [
     {
         id: "midnight",
-        title: "Midnight",
+        title: "Midnight + Midas",
         year: "2026",
         license: "AGPL-3.0",
-        repo: "https://github.com/jannikmenzel/midnight",
-        links: [{ kind: "releases", href: "https://github.com/jannikmenzel/midnight/releases" }],
+        repo: "https://github.com/jannikmenzel/mid",
+        links: [{ kind: "releases", href: "https://mid.jannikmenzel.me/" }],
     },
     {
         id: "vortix",
