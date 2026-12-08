@@ -138,7 +138,7 @@
             },
             "vortix": {
                 "type": "CLI-Tool",
-                "description": "Lokales CLI, das statische Websites auf Performance, Sicherheit, Barrierefreiheit, SEO und Datenschutz prüft. Es erkennt gängige Generatoren automatisch und läuft auch in CI-Pipelines."
+                "description": "Lokales CLI, das statische Websites auf Performance, Sicherheit, Barrierefreiheit, SEO und Datenschutz prüft. Auch in CI-Pipelines."
             },
             "sveltiaRbac": {
                 "type": "CMS-Erweiterung",

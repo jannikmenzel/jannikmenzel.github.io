@@ -138,7 +138,7 @@
             },
             "vortix": {
                 "type": "CLI tool",
-                "description": "A local CLI that audits static sites for performance, security, accessibility, SEO and privacy. It auto-detects common generators and also runs in CI pipelines."
+                "description": "A local CLI that audits static sites for performance, security, accessibility, SEO and privacy. Also runs in CI pipelines."
             },
             "sveltiaRbac": {
                 "type": "CMS extension",

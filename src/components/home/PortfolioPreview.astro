@@ -26,8 +26,8 @@ const lang = getLangFromUrl(Astro.url);
         </div>
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
             <!-- Project 01 -->
-            <div class="md:col-span-4 md:mt-16 scrolling-section">
-                <div class="aspect-[16/10] md:aspect-square overflow-hidden relative group">
+            <div class="md:col-span-4 md:mt-16 scrolling-section group">
+                <div class="aspect-[16/10] md:aspect-square overflow-hidden relative">
                     <a
                         href="https://www.stura.tu-dresden.de/"
                         aria-label="Stura TU Dresden"
@@ -49,13 +49,20 @@ const lang = getLangFromUrl(Astro.url);
                     >
                     </div>
                 </div>
-                <div class="mt-8">
-                    <h3 class="text-3xl font-bold">Stura TU Dresden</h3>
+                <div class="mt-8 flex justify-between items-start">
+                    <h3
+                        class="text-3xl font-bold transition-colors duration-300 group-hover:text-accent"
+                    >
+                        Stura TU Dresden
+                    </h3>
+                    <ArrowUpRight
+                        class="w-10 h-10 text-accent transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                    />
                 </div>
             </div>
             <!-- Project 02 -->
-            <div class="md:col-span-8 scrolling-section">
-                <div class="aspect-[16/10] overflow-hidden relative group">
+            <div class="md:col-span-8 scrolling-section group">
+                <div class="aspect-[16/10] overflow-hidden relative">
                     <a href="https://findora.de" aria-label="Findora" class="block h-full w-full">
                         <Image
                             src={findora}
@@ -69,13 +76,19 @@ const lang = getLangFromUrl(Astro.url);
                     </div>
                 </div>
                 <div class="mt-8 flex justify-between items-start">
-                    <h3 class="text-3xl font-bold">Findora</h3>
-                    <ArrowUpRight class="w-10 h-10 text-accent" />
+                    <h3
+                        class="text-3xl font-bold transition-colors duration-300 group-hover:text-accent"
+                    >
+                        Findora
+                    </h3>
+                    <ArrowUpRight
+                        class="w-10 h-10 text-accent transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                    />
                 </div>
             </div>
             <!-- Project 03 -->
-            <div class="md:col-span-8 md:mt-16 scrolling-section">
-                <div class="aspect-[16/10] overflow-hidden relative group">
+            <div class="md:col-span-8 md:mt-16 scrolling-section group">
+                <div class="aspect-[16/10] overflow-hidden relative">
                     <a
                         href="https://ifsr.de"
                         aria-label="FSR Informatik TU Dresden"
@@ -98,13 +111,19 @@ const lang = getLangFromUrl(Astro.url);
                     </div>
                 </div>
                 <div class="mt-8 flex justify-between items-start">
-                    <h3 class="text-3xl font-bold">FSR Informatik TU Dresden</h3>
-                    <ArrowUpRight class="w-10 h-10 text-accent" />
+                    <h3
+                        class="text-3xl font-bold transition-colors duration-300 group-hover:text-accent"
+                    >
+                        FSR Informatik TU Dresden
+                    </h3>
+                    <ArrowUpRight
+                        class="w-10 h-10 text-accent transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                    />
                 </div>
             </div>
             <!-- Project 04 -->
-            <div class="md:col-span-4 md:mt-24 scrolling-section">
-                <div class="aspect-[16/10] md:aspect-square overflow-hidden relative group">
+            <div class="md:col-span-4 md:mt-24 scrolling-section group">
+                <div class="aspect-[16/10] md:aspect-square overflow-hidden relative">
                     <a
                         href="https://ascii-dresden.de/"
                         aria-label="Ascii Dresden"
@@ -126,8 +145,15 @@ const lang = getLangFromUrl(Astro.url);
                     >
                     </div>
                 </div>
-                <div class="mt-8">
-                    <h3 class="text-3xl font-bold">Ascii Dresden</h3>
+                <div class="mt-8 flex justify-between items-start">
+                    <h3
+                        class="text-3xl font-bold transition-colors duration-300 group-hover:text-accent"
+                    >
+                        Ascii Dresden
+                    </h3>
+                    <ArrowUpRight
+                        class="w-10 h-10 text-accent transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                    />
                 </div>
             </div>
         </div>

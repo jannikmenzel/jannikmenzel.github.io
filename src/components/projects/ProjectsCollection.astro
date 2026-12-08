@@ -86,14 +86,12 @@ const paperPages = [
             <div class="h-px flex-1 bg-border"></div>
         </div>
 
-        <article
-            class="scrolling-section grid grid-cols-1 lg:grid-cols-12 border border-border bg-backgroundAlt"
-        >
+        <article class="scrolling-section grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
             <a
                 href="/papers/menzel-2026-introduction-to-clear.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group relative flex items-center justify-center overflow-hidden border-b border-border bg-background px-6 py-12 sm:py-16 lg:col-span-5 lg:border-b-0 lg:border-r lg:py-20"
+                class="group relative flex items-center justify-center overflow-hidden px-6 py-12 sm:py-16 lg:col-span-5 lg:py-20"
                 aria-label={`${t(lang, "projects.paper.read")} (PDF)`}
             >
                 <div class="relative w-44 sm:w-56 lg:w-64 aspect-[17/22]">
@@ -116,11 +114,13 @@ const paperPages = [
                     aria-hidden="true"
                 >
                     PDF
-                    <ArrowUpRight class="h-3.5 w-3.5" />
+                    <ArrowUpRight
+                        class="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
                 </span>
             </a>
 
-            <div class="p-5 sm:p-10 lg:col-span-7">
+            <div class="lg:col-span-7 lg:py-4">
                 <h3
                     class="font-display text-2xl sm:text-3xl font-bold leading-tight text-foreground"
                 >
@@ -144,15 +144,10 @@ const paperPages = [
                     >
                         {t(lang, "projects.paper.reproduction")}
                     </h4>
-                    <dl class="mt-3 grid grid-cols-3 border border-border bg-background">
+                    <dl class="mt-3 grid grid-cols-3 gap-4 border-t border-border">
                         {
-                            clearMetrics.map((metric, i) => (
-                                <div
-                                    class:list={[
-                                        "flex flex-col gap-1 p-3 sm:p-4",
-                                        i > 0 && "border-l border-border",
-                                    ]}
-                                >
+                            clearMetrics.map((metric) => (
+                                <div class:list={["flex flex-col gap-1 pt-4"]}>
                                     <dt class="text-[0.625rem] uppercase tracking-[0.15em] text-muted-foreground sm:text-xs sm:tracking-[0.2em]">
                                         {metric.label}
                                     </dt>
@@ -211,9 +206,9 @@ const paperPages = [
                 openSourceProjects.map((project) => {
                     const TypeIcon = projectIcon[project.id] ?? Package;
                     return (
-                        <article class="card group relative flex flex-col">
+                        <article class="card group relative flex flex-col border border-border bg-background transition-colors duration-200 hover:border-accent">
                             <ProjectPreview id={project.id} />
-                            <div class="flex flex-1 flex-col border border-border bg-backgroundAlt p-5 sm:p-8 group-focus-within:border-accent">
+                            <div class="flex flex-1 flex-col px-5 pb-6 pt-6 sm:px-6 sm:pb-8">
                                 <div class="flex items-center justify-between gap-4">
                                     <span class="inline-flex items-center gap-2 text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground">
                                         <TypeIcon class="h-4 w-4 text-accent" aria-hidden="true" />
@@ -224,7 +219,7 @@ const paperPages = [
                                     </span>
                                 </div>
 
-                                <h3 class="mt-5 text-2xl font-bold text-foreground">
+                                <h3 class="mt-4 text-2xl font-bold text-foreground transition-colors duration-300 group-hover:text-accent">
                                     <a
                                         href={project.repo}
                                         target="_blank"
@@ -233,7 +228,7 @@ const paperPages = [
                                     >
                                         {project.title}
                                         <ArrowUpRight
-                                            class="h-5 w-5 text-muted-foreground transition-colors duration-200 group-hover:text-accent"
+                                            class="h-5 w-5 text-accent transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
                                             aria-hidden="true"
                                         />
                                     </a>
@@ -246,7 +241,7 @@ const paperPages = [
                                 {project.install && (
                                     <code
                                         tabindex="0"
-                                        class="relative z-10 mt-6 block overflow-x-auto whitespace-nowrap border border-border bg-background px-4 py-3 font-mono text-xs text-foreground"
+                                        class="relative z-10 mt-6 block overflow-x-auto whitespace-nowrap bg-backgroundAlt px-4 py-3 font-mono text-xs text-foreground"
                                     >
                                         <span class="select-none text-muted-foreground/70">$ </span>
                                         {project.install}

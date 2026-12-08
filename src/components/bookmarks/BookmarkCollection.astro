@@ -96,10 +96,10 @@ const categoryIcon: Record<BookmarkCategory, typeof Globe> = {
                                     {t(lang, `about.bookmarks.filters.${bookmark.category}`)}
                                 </span>
                                 {!isBook && (
-                                    <ArrowUpRight class="h-4 w-4 text-muted-foreground transition-colors duration-200 group-hover:text-accent" />
+                                    <ArrowUpRight class="h-4 w-4 text-accent transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
                                 )}
                             </div>
-                            <h3 class="text-base sm:text-lg font-semibold text-foreground">
+                            <h3 class="text-base sm:text-lg font-semibold text-foreground transition-colors duration-300 group-hover:text-accent">
                                 {bookmark.title}
                             </h3>
                             <span class="mt-auto truncate font-mono text-xs text-muted-foreground/70">
