@@ -11,8 +11,8 @@
     },
     "hero": {
         "subtitle": "Portfolio and Freelance Offers",
-        "title": "Designer & WebDeveloper",
-        "description": "Welcome to my portfolio featuring selected projects in web development and design.",
+        "title": "Designer & Web Developer",
+        "description": "Design, code and everything in between: selected projects in web development and design.",
         "ctaPortfolio": "My Portfolio",
         "ctaBlog": "Blog"
     },
@@ -33,7 +33,6 @@
         "sending": "Sending...",
         "errorPrefix": "Error: ",
         "errorGeneric": "Something went wrong. Please try again.",
-        "consentError": "Please confirm that you have read the privacy policy.",
         "consentBefore": "I have read the ",
         "consentAfter": ".",
         "profile": {
@@ -75,14 +74,9 @@
     },
     "portfolio": {
         "title": "Portfolio",
-        "subtitle": "A selection of web development and design projects I've worked on over the past few years.",
+        "subtitle": "Selected web development and design projects.",
         "projectsHeading": "Projects",
         "github": {
-            "title": "Open Source & Code",
-            "description": "Insights into my code projects and contributions",
-            "repositories": "Repositories",
-            "languages": "Languages",
-            "commits": "Commits",
             "visitGithub": "Visit GitHub"
         },
         "liveView": "View Live",
@@ -114,7 +108,6 @@
         "openSourceHeading": "Open Source",
         "license": "License",
         "paper": {
-            "abstract": "Abstract",
             "read": "Read paper",
             "code": "Code on GitHub",
             "reproduction": "Reproduction",
@@ -181,9 +174,6 @@
         "copyright": "All rights reserved.",
         "switchTo": "Switch to"
     },
-    "common": {
-        "backToHome": "Back to Home"
-    },
     "accessibility": {
         "nav": "Main navigation",
         "openMenu": "Open menu",
@@ -196,5 +186,9 @@
         "title": "Page not found",
         "description": "The requested page does not exist or has been moved.",
         "backToHome": "Back to Home"
+    },
+    "statement": {
+        "text": "Perfection is achieved not when there is nothing more to add, but when there is nothing left to take away.",
+        "author": "Antoine de Saint-Exupéry"
     }
 }

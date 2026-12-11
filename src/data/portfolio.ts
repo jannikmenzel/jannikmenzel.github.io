@@ -1,83 +1,64 @@
-import fsrLight from "../images/mockups/fsr-mockup-light.png";
-import fsrDark from "../images/mockups/fsr-mockup-dark.png";
-import ascii from "../images/mockups/ascii-mockup.png";
-import ploucquet from "../images/mockups/ploucquet-mockup.png";
-import lernstudio from "../images/mockups/lernstudio-mockup.png";
-import asciiMobile from "../images/mockups/ascii-mockup-mobile.png";
-import lernstudioMobile from "../images/mockups/lernstudio-mockup-mobile.png";
-import findora from "../images/mockups/findora-mockup.png";
-import stura from "../images/mockups/stura-mockup.png";
-import sturaMobile from "../images/mockups/stura-mockup-mobile.png";
+import stura from "../images/screens/stura.webp";
+import findora from "../images/screens/findora.webp";
+import fsr from "../images/screens/fsr.webp";
+import ascii from "../images/screens/ascii.webp";
+import lernstudio from "../images/screens/lernstudio.webp";
+import ploucquet from "../images/screens/ploucquet.webp";
 
 export const portfolioProjects = [
     {
         id: "stura",
         title: "Stura TU Dresden",
         href: "https://www.stura.tu-dresden.de/",
-        aspect: "md:aspect-square",
-        grid: "md:col-span-4",
-        featured: false,
-        badge: ["Astro", "Tailwind", "Sveltia"],
-        image: stura,
-        imageMobile: sturaMobile,
-        alt: "",
+        domain: "stura.tu-dresden.de",
+        featured: true,
+        screen: stura,
+        light: true,
     },
     {
         id: "findora",
         title: "Findora",
         href: "https://findora.de",
-        aspect: "aspect-[16/10]",
-        grid: "md:col-span-8",
+        domain: "findora.de",
         featured: true,
-        badge: ["Astro", "Tailwind", "React"],
-        image: findora,
-        alt: "",
+        screen: findora,
     },
     {
         id: "fsr",
         title: "FSR Informatik TU Dresden",
         href: "https://ifsr.de",
-        aspect: "aspect-[16/10]",
-        grid: "md:col-span-8",
+        domain: "ifsr.de",
         featured: true,
-        badge: ["Hugo", "HTML/CSS/JS", "Bootstrap"],
-        imageLight: fsrLight,
-        imageDark: fsrDark,
-        alt: "",
+        screen: fsr,
+        light: true,
     },
     {
         id: "ascii",
         title: "Ascii Dresden",
         href: "https://ascii-dresden.de/",
-        aspect: "md:aspect-square",
-        grid: "md:col-span-4",
+        domain: "ascii-dresden.de",
         featured: false,
-        badge: ["Hugo", "HTML/CSS/JS", "Tailwind"],
-        image: ascii,
-        imageMobile: asciiMobile,
-        alt: "",
+        screen: ascii,
+        light: true,
     },
     {
         id: "lernstudio",
         title: "Lernstudio Zittau",
         href: "https://nachhilfe-zittau.de/",
-        aspect: "md:aspect-[3/4]",
-        grid: "md:col-span-4",
+        domain: "nachhilfe-zittau.de",
         featured: false,
-        badge: ["WordPress", "CSS/JS", "Custom Theme"],
-        image: lernstudio,
-        imageMobile: lernstudioMobile,
-        alt: "",
+        screen: lernstudio,
+        light: true,
     },
     {
         id: "ploucquet",
         title: "Ploucquet GMBH",
         href: "https://ploucquet.eu",
-        aspect: "aspect-[16/10]",
-        grid: "md:col-span-8 md:mt-16",
+        domain: "ploucquet.eu",
         featured: true,
-        badge: ["WordPress", "HTML/JS", "Custom Theme"],
-        image: ploucquet,
-        alt: "",
+        screen: ploucquet,
+        light: true,
     },
 ] as const;
+
+export type PortfolioProject = (typeof portfolioProjects)[number];

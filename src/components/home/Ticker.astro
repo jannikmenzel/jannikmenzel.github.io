@@ -1,0 +1,85 @@
+---
+const tech = [
+    "Astro",
+    "Hugo",
+    "Tailwind CSS",
+    "WordPress",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Flutter",
+    "Python",
+    "Java",
+    "C",
+    "SQL",
+    "Docker",
+    "Git",
+    "Figma",
+];
+---
+
+<div class="ticker band" role="presentation">
+    <ul class="sr-only">
+        {tech.map((item) => <li>{item}</li>)}
+    </ul>
+    <div class="track" aria-hidden="true">
+        {
+            [0, 1].map(() => (
+                <div class="run">
+                    {tech.map((item) => (
+                        <span>
+                            {item}
+                            <i />
+                        </span>
+                    ))}
+                </div>
+            ))
+        }
+    </div>
+</div>
+
+<style>
+    .ticker {
+        overflow: hidden;
+        padding-block: 1.125rem;
+    }
+
+    .track {
+        display: flex;
+        width: max-content;
+        animation: ticker 60s linear infinite;
+    }
+
+    .run {
+        display: flex;
+    }
+
+    .run span {
+        display: flex;
+        align-items: center;
+        gap: 1.75rem;
+        padding-right: 1.75rem;
+        font-size: clamp(1.25rem, 2.2vw, 1.875rem);
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .run i {
+        display: inline-block;
+        width: 0.75rem;
+        height: 0.75rem;
+        background: var(--red);
+    }
+
+    @keyframes ticker {
+        to {
+            transform: translateX(-50%);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .track {
+            animation: none;
+        }
+    }
+</style>

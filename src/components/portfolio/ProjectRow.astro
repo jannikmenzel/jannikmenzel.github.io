@@ -1,0 +1,148 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import { getLangFromUrl, t } from "../../i18n/ui";
+import type { PortfolioProject } from "../../data/portfolio";
+
+interface Props {
+    project: PortfolioProject;
+    eager?: boolean;
+    flip?: boolean;
+}
+
+const { project, eager = false, flip = false } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const live = t(lang, "portfolio.liveView");
+---
+
+<article class:list={["row split", { flip }]}>
+    <a
+        class:list={["frame window", { light: "light" in project }]}
+        href={project.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabindex="-1"
+        aria-hidden="true"
+    >
+        <span class="window-bar">
+            <span class="url">{project.domain}</span>
+        </span>
+        <span class="view">
+            <Image
+                src={project.screen}
+                alt=""
+                widths={[640, 960, 1280]}
+                sizes="(min-width: 901px) 58vw, 92vw"
+                loading={eager ? "eager" : "lazy"}
+                class="shot"
+            />
+        </span>
+    </a>
+    <div class="meta">
+        <p class="mono kicker"><i></i>{project.domain}</p>
+        <h3 class="title">{project.title}</h3>
+        <p class="text">{t(lang, `portfolio.projects.${project.id}.description`)}</p>
+        <a class="btn btn-primary" href={project.href} target="_blank" rel="noopener noreferrer">
+            {live}
+            <span class="sr-only">: {project.title}</span>
+            <Icon name="lucide:arrow-up-right" class="h-4 w-4" aria-hidden="true" />
+        </a>
+    </div>
+</article>
+
+<style>
+    .row {
+        padding-block: var(--space-xl);
+    }
+
+    .flip {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .flip .frame {
+        order: 2;
+    }
+
+    .flip .meta {
+        text-align: right;
+    }
+
+    .flip .text {
+        margin-left: auto;
+    }
+
+    .flip .kicker {
+        justify-content: flex-end;
+    }
+
+    @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+        @supports (animation-timeline: view()) {
+            .frame {
+                animation: drift linear both;
+                animation-timeline: view();
+            }
+        }
+    }
+
+    @keyframes drift {
+        from {
+            transform: translateY(16px);
+        }
+        to {
+            transform: translateY(-16px);
+        }
+    }
+
+    .url {
+        flex: 1;
+        height: 1rem;
+        padding-left: 0.5rem;
+        overflow: hidden;
+        border-radius: 2px;
+        background: color-mix(in oklab, var(--band-foreground) 10%, transparent);
+        color: var(--band-muted);
+        font: 500 0.625rem/1rem var(--font-mono);
+        white-space: nowrap;
+    }
+
+    .view {
+        display: block;
+        overflow: hidden;
+    }
+
+    .view :global(.shot) {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        object-position: 50% 0;
+    }
+
+    .text {
+        max-width: 52ch;
+        margin: 0 0 var(--space-m);
+    }
+
+    @media (max-width: 900px) {
+        .flip {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .flip .frame {
+            order: 0;
+        }
+
+        .flip .meta {
+            text-align: left;
+        }
+
+        .flip .text {
+            margin-left: 0;
+        }
+
+        .flip .kicker {
+            justify-content: flex-start;
+        }
+    }
+</style>

@@ -1,16 +1,8 @@
 ---
-import {
-    AppWindow,
-    ArrowUpRight,
-    Download,
-    FileText,
-    Package,
-    Scale,
-    ShieldCheck,
-    Terminal,
-} from "@lucide/astro";
-import { Image } from "astro:assets";
+import HeadMark from "../HeadMark.astro";
+import { ArrowUpRight, Download, FileText, Package } from "@lucide/astro";
 import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
 import { getLangFromUrl, t } from "../../i18n/ui";
 import { openSourceProjects, type ProjectLinkKind } from "../../data/projects";
 import ProjectPreview from "./ProjectPreview.astro";
@@ -20,13 +12,7 @@ import clearPage3 from "../../images/papers/clear-page-3.png";
 
 const lang = getLangFromUrl(Astro.url);
 
-const projectIcon: Record<string, typeof AppWindow> = {
-    midnight: AppWindow,
-    vortix: Terminal,
-    sveltiaRbac: ShieldCheck,
-};
-
-const linkIcon: Record<ProjectLinkKind, typeof AppWindow> = {
+const linkIcon: Record<ProjectLinkKind, typeof Package> = {
     npm: Package,
     releases: Download,
 };
@@ -37,260 +23,370 @@ const clearMetrics = [
     { label: "Micro-F1", value: "0.9556" },
 ];
 
-const paperPageClass =
-    "absolute inset-0 h-full w-full bg-white ring-1 ring-black/10 transition-transform duration-500 ease-out motion-reduce:transition-none";
-
 const paperPages = [
-    {
-        src: clearPage3,
-        alt: "",
-        class: "shadow-md translate-x-[14%] -translate-y-[4%] rotate-[7deg] group-hover:translate-x-[18%] group-hover:-translate-y-[6%] group-hover:rotate-[10deg] group-focus-visible:translate-x-[18%] group-focus-visible:rotate-[10deg]",
-    },
-    {
-        src: clearPage2,
-        alt: "",
-        class: "shadow-md -translate-x-[12%] translate-y-[2%] -rotate-[5deg] group-hover:-translate-x-[18%] group-hover:translate-y-[3%] group-hover:-rotate-[8deg] group-focus-visible:-translate-x-[18%] group-focus-visible:-rotate-[8deg]",
-    },
-    {
-        src: clearPage1,
-        alt: t(lang, "projects.paper.preview"),
-        class: "shadow-xl group-hover:-translate-y-[3%] group-focus-visible:-translate-y-[3%]",
-    },
-] as const;
+    { src: clearPage3, alt: "", class: "p3" },
+    { src: clearPage2, alt: "", class: "p2" },
+    { src: clearPage1, alt: t(lang, "projects.paper.preview"), class: "p1" },
+];
+
+const pdf = "/papers/menzel-2026-introduction-to-clear.pdf";
 ---
 
-<section class="w-full container" aria-labelledby="projects-heading">
-    <header class="px-6 pt-16 sm:pt-20 text-center">
-        <h1
-            id="projects-heading"
-            class="text-4xl font-black uppercase leading-[1.1] tracking-[-0.02em] text-background-foreground sm:text-5xl"
-        >
-            {t(lang, "projects.title")}
-        </h1>
-        <div class="mx-auto mt-4 h-1 w-24 bg-accent"></div>
-        <p class="mx-auto mt-6 max-w-2xl text-base sm:text-lg text-muted-foreground">
-            {t(lang, "projects.subtitle")}
-        </p>
-    </header>
-
-    <!-- Papers -->
-    <section class="px-6 pt-16 sm:pt-24" aria-labelledby="papers-heading">
-        <div class="flex items-center gap-4 mb-8 sm:mb-10">
-            <span class="font-mono text-xs text-muted-foreground">01</span>
-            <h2
-                id="papers-heading"
-                class="text-2xl sm:text-3xl font-black uppercase tracking-[-0.02em] text-foreground"
-            >
-                {t(lang, "projects.papersHeading")}
-            </h2>
-            <div class="h-px flex-1 bg-border"></div>
+<div class="pad">
+    <header class="page-head">
+        <div>
+            <h1 id="projects-heading">{t(lang, "projects.title")}</h1>
+            <p>{t(lang, "projects.subtitle")}</p>
         </div>
+        <HeadMark variant="projects" />
+    </header>
+</div>
 
-        <article class="scrolling-section grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-            <a
-                href="/papers/menzel-2026-introduction-to-clear.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="group relative flex items-center justify-center overflow-hidden px-6 py-12 sm:py-16 lg:col-span-5 lg:py-20"
-                aria-label={`${t(lang, "projects.paper.read")} (PDF)`}
+<section class="pad section first" aria-labelledby="papers-heading">
+    <div class="sec-head">
+        <h2 id="papers-heading">{t(lang, "projects.papersHeading")}</h2>
+    </div>
+
+    <article class="entry split">
+        <a
+            href={pdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="stack"
+            aria-label={`${t(lang, "projects.paper.read")} (PDF)`}
+        >
+            <span class="pages">
+                {
+                    paperPages.map((page) => (
+                        <Image
+                            src={page.src}
+                            alt={page.alt}
+                            width={768}
+                            widths={[384, 768]}
+                            sizes="(min-width: 901px) 24rem, 62vw"
+                            class:list={["page", page.class]}
+                            loading="lazy"
+                        />
+                    ))
+                }
+            </span>
+            <span class="mono tag">PDF <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" /></span
             >
-                <div class="relative w-44 sm:w-56 lg:w-64 aspect-[17/22]">
-                    {
-                        paperPages.map((page) => (
-                            <Image
-                                src={page.src}
-                                alt={page.alt}
-                                width={512}
-                                widths={[256, 512]}
-                                sizes="(min-width: 1024px) 16rem, (min-width: 640px) 14rem, 11rem"
-                                class:list={[paperPageClass, page.class]}
-                                loading="eager"
-                            />
-                        ))
-                    }
-                </div>
-                <span
-                    class="absolute bottom-4 right-4 inline-flex items-center gap-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground transition-colors duration-200 group-hover:text-accent"
-                    aria-hidden="true"
-                >
-                    PDF
-                    <ArrowUpRight
-                        class="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    />
-                </span>
-            </a>
+        </a>
 
-            <div class="lg:col-span-7 lg:py-4">
-                <h3
-                    class="font-display text-2xl sm:text-3xl font-bold leading-tight text-foreground"
-                >
+        <div>
+            <p class="mono kicker">{t(lang, "projects.papers.clear.venue")}</p>
+            <h3>
+                <a href={pdf} target="_blank" rel="noopener noreferrer">
                     An Introduction to CLEAR for Multimodal Healthcare Analytics
-                </h3>
-                <p class="mt-3 text-sm text-muted-foreground">
-                    {t(lang, "projects.papers.clear.venue")}
-                </p>
+                </a>
+            </h3>
 
-                <h4 class="mt-8 text-[0.6875rem] uppercase tracking-[0.25em] text-muted-foreground">
-                    {t(lang, "projects.paper.abstract")}
-                </h4>
-                <p class="mt-3 text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
-                    {t(lang, "projects.papers.clear.abstract")}
-                </p>
+            <p class="text">{t(lang, "projects.papers.clear.abstract")}</p>
 
-                <section class="mt-8" aria-labelledby="clear-reproduction-heading">
-                    <h4
-                        id="clear-reproduction-heading"
-                        class="text-[0.6875rem] uppercase tracking-[0.25em] text-muted-foreground"
-                    >
-                        {t(lang, "projects.paper.reproduction")}
-                    </h4>
-                    <dl class="mt-3 grid grid-cols-3 gap-4 border-t border-border">
-                        {
-                            clearMetrics.map((metric) => (
-                                <div class:list={["flex flex-col gap-1 pt-4"]}>
-                                    <dt class="text-[0.625rem] uppercase tracking-[0.15em] text-muted-foreground sm:text-xs sm:tracking-[0.2em]">
-                                        {metric.label}
-                                    </dt>
-                                    <dd class="font-mono text-lg font-bold text-foreground sm:text-2xl">
-                                        {metric.value}
-                                    </dd>
-                                </div>
-                            ))
-                        }
-                    </dl>
-                </section>
+            <h4 class="sr-only" id="clear-reproduction-heading">
+                {t(lang, "projects.paper.reproduction")}
+            </h4>
+            <dl class="figures" aria-labelledby="clear-reproduction-heading">
+                {
+                    clearMetrics.map((metric) => (
+                        <div>
+                            <dt class="mono">{metric.label}</dt>
+                            <dd>{metric.value}</dd>
+                        </div>
+                    ))
+                }
+            </dl>
 
-                <div class="mt-8 sm:mt-10 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3">
-                    <a
-                        href="/papers/menzel-2026-introduction-to-clear.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="btn btn-primary gap-2 whitespace-nowrap px-3! py-2.5! text-xs! no-underline sm:px-6! sm:py-3! sm:text-sm!"
-                    >
-                        <FileText class="hidden h-4 w-4 sm:block" aria-hidden="true" />
+            <ul class="links">
+                <li>
+                    <a href={pdf} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        <FileText class="h-4 w-4" aria-hidden="true" />
                         {t(lang, "projects.paper.read")}
                     </a>
+                </li>
+                <li>
                     <a
                         href="https://github.com/jannikmenzel/CLEAR"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="btn btn-secondary gap-2 whitespace-nowrap px-3! py-2.5! text-xs! no-underline sm:px-6! sm:py-3! sm:text-sm!"
+                        class="btn btn-secondary"
                     >
-                        <Icon
-                            name="lucide:github"
-                            class="hidden h-4 w-4 sm:block"
-                            aria-hidden="true"
-                        />
+                        <Icon name="lucide:github" class="h-4 w-4" aria-hidden="true" />
                         {t(lang, "projects.paper.code")}
                     </a>
-                </div>
-            </div>
-        </article>
-    </section>
-
-    <!-- Open Source -->
-    <section class="px-6 py-16 sm:py-24" aria-labelledby="open-source-heading">
-        <div class="flex items-center gap-4 mb-8 sm:mb-10">
-            <span class="font-mono text-xs text-muted-foreground">02</span>
-            <h2
-                id="open-source-heading"
-                class="text-2xl sm:text-3xl font-black uppercase tracking-[-0.02em] text-foreground"
-            >
-                {t(lang, "projects.openSourceHeading")}
-            </h2>
-            <div class="h-px flex-1 bg-border"></div>
+                </li>
+            </ul>
         </div>
-
-        <div class="scrolling-section grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {
-                openSourceProjects.map((project) => {
-                    const TypeIcon = projectIcon[project.id] ?? Package;
-                    return (
-                        <article class="card group relative flex flex-col border border-border bg-background transition-colors duration-200 hover:border-accent">
-                            <ProjectPreview id={project.id} />
-                            <div class="flex flex-1 flex-col px-5 pb-6 pt-6 sm:px-6 sm:pb-8">
-                                <div class="flex items-center justify-between gap-4">
-                                    <span class="inline-flex items-center gap-2 text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground">
-                                        <TypeIcon class="h-4 w-4 text-accent" aria-hidden="true" />
-                                        {t(lang, `projects.openSource.${project.id}.type`)}
-                                    </span>
-                                    <span class="font-mono text-xs text-muted-foreground/70">
-                                        {project.year}
-                                    </span>
-                                </div>
-
-                                <h3 class="mt-4 text-2xl font-bold text-foreground transition-colors duration-300 group-hover:text-accent">
-                                    <a
-                                        href={project.repo}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        class="inline-flex items-center gap-2 after:absolute after:inset-0"
-                                    >
-                                        {project.title}
-                                        <ArrowUpRight
-                                            class="h-5 w-5 text-accent transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-                                            aria-hidden="true"
-                                        />
-                                    </a>
-                                </h3>
-
-                                <p class="mt-4 text-sm leading-6 text-muted-foreground sm:leading-7">
-                                    {t(lang, `projects.openSource.${project.id}.description`)}
-                                </p>
-
-                                {project.install && (
-                                    <code
-                                        tabindex="0"
-                                        class="relative z-10 mt-6 block overflow-x-auto whitespace-nowrap bg-backgroundAlt px-4 py-3 font-mono text-xs text-foreground"
-                                    >
-                                        <span class="select-none text-muted-foreground/70">$ </span>
-                                        {project.install}
-                                    </code>
-                                )}
-
-                                <div class="mt-auto pt-8">
-                                    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
-                                        <span class="inline-flex min-h-6 items-center gap-2 font-mono text-xs text-muted-foreground">
-                                            <Scale class="h-4 w-4" aria-hidden="true" />
-                                            <span class="sr-only">
-                                                {t(lang, "projects.license")}:
-                                            </span>
-                                            {project.license}
-                                        </span>
-                                        {project.links.length > 0 && (
-                                            <ul class="relative z-10 flex flex-wrap gap-4 list-none">
-                                                {project.links.map((link) => {
-                                                    const LinkIcon = linkIcon[link.kind];
-                                                    return (
-                                                        <li>
-                                                            <a
-                                                                href={link.href}
-                                                                target="_blank"
-                                                                rel="noopener noreferrer"
-                                                                class="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.15em] text-foreground underline-offset-4 transition-colors duration-200 hover:text-accent hover:underline"
-                                                                aria-label={`${project.title}: ${t(lang, `projects.links.${link.kind}`)}`}
-                                                            >
-                                                                <LinkIcon
-                                                                    class="h-4 w-4"
-                                                                    aria-hidden="true"
-                                                                />
-                                                                {t(
-                                                                    lang,
-                                                                    `projects.links.${link.kind}`
-                                                                )}
-                                                            </a>
-                                                        </li>
-                                                    );
-                                                })}
-                                            </ul>
-                                        )}
-                                    </div>
-                                </div>
-                            </div>
-                        </article>
-                    );
-                })
-            }
-        </div>
-    </section>
+    </article>
 </section>
+
+<section class="pad section" aria-labelledby="open-source-heading">
+    <div class="sec-head">
+        <h2 id="open-source-heading">{t(lang, "projects.openSourceHeading")}</h2>
+        <ul class="links">
+            <li>
+                <a
+                    href="https://github.com/jannikmenzel"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="btn btn-primary"
+                >
+                    <Icon name="lucide:github" class="h-4 w-4" aria-hidden="true" />
+                    {t(lang, "portfolio.github.visitGithub")}
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <ol class="list">
+        {
+            openSourceProjects.map((project) => (
+                <li class="entry split">
+                    <ProjectPreview id={project.id} />
+
+                    <div>
+                        <p class="mono kicker">
+                            {t(lang, `projects.openSource.${project.id}.type`)}
+                        </p>
+                        <h3>
+                            <a href={project.repo} target="_blank" rel="noopener noreferrer">
+                                {project.title}
+                            </a>
+                        </h3>
+                        <p class="text">
+                            {t(lang, `projects.openSource.${project.id}.description`)}
+                        </p>
+                        {project.install && (
+                            <code tabindex="0" class="install">
+                                <span aria-hidden="true">$ </span>
+                                {project.install}
+                            </code>
+                        )}
+                        <dl class="mono facts">
+                            <div>
+                                <dt>{t(lang, "projects.license")}</dt>
+                                <dd>{project.license}</dd>
+                            </div>
+                            <div>
+                                <dt>GitHub</dt>
+                                <dd>{project.repo.replace("https://github.com/", "")}</dd>
+                            </div>
+                        </dl>
+                        <ul class="links">
+                            <li>
+                                <a
+                                    href={project.repo}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`${project.title}: GitHub`}
+                                    class="btn btn-primary"
+                                >
+                                    <Icon name="lucide:github" class="h-4 w-4" aria-hidden="true" />
+                                    GitHub
+                                </a>
+                            </li>
+                            {project.links.map((link) => {
+                                const LinkIcon = linkIcon[link.kind];
+                                return (
+                                    <li>
+                                        <a
+                                            href={link.href}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label={`${project.title}: ${t(lang, `projects.links.${link.kind}`)}`}
+                                            class="btn btn-secondary"
+                                        >
+                                            <LinkIcon class="h-4 w-4" aria-hidden="true" />
+                                            {t(lang, `projects.links.${link.kind}`)}
+                                        </a>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </div>
+                </li>
+            ))
+        }
+    </ol>
+</section>
+
+<style>
+    .first {
+        padding-top: var(--space-after-head);
+        padding-bottom: 0;
+    }
+
+    .sec-head .links {
+        padding-bottom: 0.375rem;
+    }
+
+    h3 {
+        margin: 0.375rem 0 var(--space-s);
+        font-size: var(--text-lead);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+    }
+
+    h3 a {
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    h3 a:hover {
+        color: var(--accent);
+    }
+
+    .text {
+        max-width: 60ch;
+        margin: 0 0 var(--space-m);
+    }
+
+    .stack {
+        position: relative;
+        display: grid;
+        place-items: center;
+        padding: var(--space-l) var(--space-m);
+    }
+
+    .pages {
+        position: relative;
+        width: clamp(10rem, 25vw, 24rem);
+        aspect-ratio: 17 / 22;
+    }
+
+    .stack :global(.page) {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background: #ffffff;
+        box-shadow: 0 0.75rem 2rem -0.75rem rgb(0 0 0 / 0.35);
+        transition: transform 0.6s var(--ease-out);
+    }
+
+    .stack :global(.p3) {
+        transform: translate(14%, -4%) rotate(7deg);
+    }
+
+    .stack :global(.p2) {
+        transform: translate(-12%, 2%) rotate(-5deg);
+    }
+
+    .stack:hover :global(.p3),
+    .stack:focus-visible :global(.p3) {
+        transform: translate(20%, -6%) rotate(10deg);
+    }
+
+    .stack:hover :global(.p2),
+    .stack:focus-visible :global(.p2) {
+        transform: translate(-18%, 3%) rotate(-8deg);
+    }
+
+    .stack:hover :global(.p1),
+    .stack:focus-visible :global(.p1) {
+        transform: translateY(-3%);
+    }
+
+    .tag {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        color: var(--muted-foreground);
+    }
+
+    .stack:hover .tag {
+        color: var(--accent);
+    }
+
+    .figures {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-s) var(--space-l);
+        margin: 0 0 var(--space-m);
+    }
+
+    .figures dt {
+        color: var(--muted-foreground);
+    }
+
+    .figures dd {
+        margin: 0.125rem 0 0;
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-xs);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .list {
+        display: grid;
+        gap: var(--space-xl);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .entry + .entry {
+        padding-top: var(--space-xl);
+        border-top: 1px solid var(--border);
+    }
+
+    .install {
+        display: block;
+        margin-bottom: var(--space-m);
+        padding: 0.5rem 0.75rem;
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        font: 0.8125rem/1.4 var(--font-mono);
+        white-space: nowrap;
+    }
+
+    .install span {
+        color: var(--muted-foreground);
+    }
+
+    .facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem var(--space-m);
+        margin: 0 0 var(--space-m);
+    }
+
+    .facts div {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .facts dt {
+        color: var(--muted-foreground);
+    }
+
+    .facts dd {
+        margin: 0;
+    }
+
+    @media (max-width: 900px) {
+        .pages {
+            width: min(62vw, 22rem);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .stack :global(.page) {
+            transition: none;
+        }
+    }
+</style>

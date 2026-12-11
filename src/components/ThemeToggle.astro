@@ -1,0 +1,25 @@
+---
+import { Icon } from "astro-icon/components";
+import { getLangFromUrl, t } from "../i18n/ui";
+
+interface Props {
+    class?: string;
+    size?: string;
+}
+
+const { class: className, size = "h-5 w-5" } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+---
+
+<button
+    type="button"
+    class:list={["icon-btn", className]}
+    data-theme-toggle
+    aria-pressed="false"
+    data-label-dark={t(lang, "accessibility.switchToDark")}
+    data-label-light={t(lang, "accessibility.switchToLight")}
+    aria-label={t(lang, "accessibility.switchToDark")}
+>
+    <Icon name="lucide:sun" class={`hidden ${size}`} data-icon-sun aria-hidden="true" />
+    <Icon name="lucide:moon" class={size} data-icon-moon aria-hidden="true" />
+</button>

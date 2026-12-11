@@ -1,8 +1,9 @@
 ---
 import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import { getLangFromUrl, t } from "../../i18n/ui";
-import midOverview from "../../images/projects/mid-overview.webp";
-import sveltiaEditor from "../../images/projects/sveltia-editor.webp";
+import midnightOverview from "../../images/projects/midnight-overview.webp";
+import midasOverview from "../../images/projects/midas-overview.webp";
 
 interface Props {
     id: string;
@@ -10,15 +11,12 @@ interface Props {
 
 const { id } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
+const sizes = "(min-width: 901px) 55vw, 92vw";
 
-const liftClass = "shadow-md ring-1 ring-border";
-const screenshotSizes = "(min-width: 1024px) 22rem, (min-width: 768px) 45vw, 90vw";
-
-const windowClass = `dark flex aspect-[32/17] w-full flex-col bg-backgroundAlt ${liftClass}`;
-const terminalClass =
-    "flex-1 overflow-hidden px-3 py-2.5 font-mono text-[0.625rem] leading-[1.5] text-background-foreground sm:text-[0.6875rem] lg:text-[0.625rem] xl:text-[0.6875rem]";
-
-const ok = "text-emerald-400";
+const screens: Record<string, ImageMetadata> = {
+    midnight: midnightOverview,
+    midas: midasOverview,
+};
 
 const vortixCategories = [
     { name: "performance", ok: true },
@@ -29,68 +27,207 @@ const vortixCategories = [
     { name: "maintainability", ok: true },
     { name: "privacy", ok: true },
 ];
+
+const vortixChecks = [
+    { name: "Core Web Vitals Budget", mode: "dynamic" },
+    { name: "Asset Weight & Image Sizes", mode: "dynamic" },
+    { name: "Image Format", mode: "static" },
+    { name: "Lazy Loading", mode: "dynamic" },
+    { name: "Third-Party Impact", mode: "dynamic" },
+];
 ---
 
-<div class="px-5 pt-5 sm:px-6 sm:pt-6">
-    {
-        id === "midnight" && (
+{
+    screens[id] && (
+        <div class="preview">
             <Image
-                src={midOverview}
-                alt={t(lang, "projects.openSource.midnight.preview")}
-                width={640}
-                height={340}
-                widths={[320, 640, 960]}
-                sizes={screenshotSizes}
-                class:list={["aspect-[32/17] w-full object-cover", liftClass]}
+                src={screens[id]}
+                alt={t(lang, `projects.openSource.${id}.preview`)}
+                widths={[640, 960, 1440, 2880]}
+                sizes={sizes}
+                class="shot"
                 loading="lazy"
             />
-        )
-    }
+        </div>
+    )
+}
 
-    {
-        id === "vortix" && (
-            <div class={windowClass} aria-hidden="true">
-                <div class="border-b border-border px-3 py-1.5 font-mono text-[0.625rem] uppercase tracking-[0.2em] text-muted-foreground">
-                    vortix check
-                </div>
-                <div class={terminalClass}>
+{
+    id === "vortix" && (
+        <div class="preview window">
+            <span class="window-bar" />
+            <div class="term" aria-hidden="true">
+                <div class="out">
                     <p>
-                        <span class="text-muted-foreground">$</span> npx vortix check
+                        <span class="dim">$</span> npx vortix check https://jannikmenzel.me
                     </p>
-                    <div class="mt-1.5 flex items-center gap-3">
-                        <span class:list={["font-display text-3xl font-black leading-none", ok]}>
-                            A
-                        </span>
+                    <p class="strong line">
+                        Vortix - adapter: astro · static checks: 24 pages · live checks:
+                        https://jannikmenzel.me
+                    </p>
+                    <div class="cols">
+                        <div class="box">
+                            <span class="legend">OVERALL SCORE</span>
+                            <div class="score">
+                                <span class="grade">A</span>
+                                <div>
+                                    <p class="strong">100/100</p>
+                                    <p class="ok">Grade A</p>
+                                    <p>0 errors, 0 warnings, 1 notice</p>
+                                </div>
+                            </div>
+                            <p class="dim">By category</p>
+                            <ul class="cats">
+                                {vortixCategories.map((category) => (
+                                    <li class:list={[category.ok ? "ok" : "dim"]}>
+                                        {category.ok ? "✔" : "ℹ"} {category.name}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
                         <div>
-                            <p class="font-bold">100/100</p>
-                            <p class="text-muted-foreground">0 errors, 0 warnings, 1 notice</p>
+                            <p class="strong">PERFORMANCE</p>
+                            <ul class="checks">
+                                {vortixChecks.map((check) => (
+                                    <li>
+                                        <span class="ok">✔</span> {check.name}{" "}
+                                        <span class:list={["mode", check.mode]}>
+                                            [{check.mode}]
+                                        </span>
+                                    </li>
+                                ))}
+                            </ul>
                         </div>
                     </div>
-                    <ul class="mt-1.5 grid grid-cols-2 list-none gap-x-3">
-                        {vortixCategories.map((category) => (
-                            <li class:list={[category.ok ? ok : "text-muted-foreground"]}>
-                                {category.ok ? "✔" : "ℹ"} {category.name}
-                            </li>
-                        ))}
-                    </ul>
+                    <p class="dim">
+                        … full report continues (security, bugs, seo, maintainability, privacy)
+                    </p>
+                    <p class="prompt">
+                        <span class="dim">$</span> <span class="cursor" />
+                    </p>
                 </div>
             </div>
-        )
+        </div>
+    )
+}
+
+<style>
+    .preview :global(.shot) {
+        display: block;
+        width: 100%;
+        height: auto;
+        filter: drop-shadow(0 1rem 1.5rem rgb(0 0 0 / 0.25));
     }
 
-    {
-        id === "sveltiaRbac" && (
-            <Image
-                src={sveltiaEditor}
-                alt={t(lang, "projects.openSource.sveltiaRbac.preview")}
-                width={640}
-                height={340}
-                position="top"
-                widths={[320, 640, 960]}
-                sizes={screenshotSizes}
-                class:list={["aspect-[32/17] w-full object-cover object-top", liftClass]}
-                loading="lazy"
-            />
-        )
+    .term {
+        container-type: inline-size;
+        display: block;
+        width: 100%;
+        aspect-ratio: 32 / 17;
+        overflow: hidden;
+        background: color-mix(in oklab, var(--band-foreground) 6%, var(--band));
     }
-</div>
+
+    .out {
+        padding: 2.4cqi 3cqi;
+        font: 1.55cqi/1.75 var(--font-mono);
+    }
+
+    .out p {
+        margin: 0;
+    }
+
+    .out .line {
+        margin: 1.2em 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .dim {
+        color: var(--band-muted);
+    }
+
+    .strong {
+        font-weight: 600;
+    }
+
+    .ok {
+        color: var(--red);
+    }
+
+    .cols {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 2.2em;
+        align-items: start;
+        margin: 0.6em 0 1.2em;
+    }
+
+    .box {
+        position: relative;
+        padding: 1.2em 1.2em 0.9em;
+        border: 1px solid color-mix(in oklab, var(--band-foreground) 55%, transparent);
+    }
+
+    .legend {
+        position: absolute;
+        top: -0.8em;
+        left: 1em;
+        padding: 0 0.5em;
+        background: color-mix(in oklab, var(--band-foreground) 6%, var(--band));
+    }
+
+    .score {
+        display: flex;
+        align-items: center;
+        gap: 1.8em;
+        margin-bottom: 0.9em;
+    }
+
+    .grade {
+        color: var(--red);
+        font: 800 5em/1 var(--font-sans);
+    }
+
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .cats {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        gap: 0 1.8em;
+    }
+
+    .checks {
+        margin: 0.2em 0 0 0.6em;
+    }
+
+    .checks li {
+        white-space: nowrap;
+    }
+
+    .out .prompt {
+        margin-top: 1.2em;
+    }
+
+    .cursor {
+        display: inline-block;
+        width: 0.6em;
+        height: 1.1em;
+        vertical-align: -0.2em;
+        background: var(--band-foreground);
+    }
+
+    .mode {
+        color: var(--band-muted);
+    }
+
+    .mode.static {
+        color: var(--band-foreground);
+        opacity: 0.6;
+    }
+</style>

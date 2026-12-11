@@ -31,13 +31,49 @@ const lang = getLangFromUrl(Astro.url);
         url: `https://www.jannikmenzel.me${lang === "en" ? "/en" : ""}/404.html`,
     }}
 >
-    <section class="flex flex-col items-center justify-center min-h-[80vh] text-center py-16">
-        <h1 class="text-8xl font-bold mb-4">404</h1>
-        <h2 class="text-2xl font-semibold mb-2">{t(lang, "404.title")}</h2>
-        <p class="mb-8 text-lg text-muted-foreground">
-            {t(lang, "404.description")}
-        </p>
+    <section class="lost pad">
+        <h1 class="giant">404</h1>
+        <h2>{t(lang, "404.title")}</h2>
+        <p>{t(lang, "404.description")}</p>
         <a href={lang === "en" ? "/en" : "/"} class="btn btn-primary">{t(lang, "404.backToHome")}</a
         >
     </section>
 </Layout>
+
+<style>
+    .lost {
+        display: grid;
+        align-content: center;
+        justify-items: start;
+        min-height: 75vh;
+        padding-block: 4rem;
+    }
+
+    .giant {
+        margin: 0;
+        font-size: clamp(7rem, 26vw, 22rem);
+        font-weight: 800;
+        line-height: 0.8;
+        letter-spacing: -0.02em;
+    }
+
+    .giant::after {
+        content: "";
+        display: inline-block;
+        width: 0.18em;
+        height: 0.18em;
+        margin-left: 0.04em;
+        background: var(--red);
+    }
+
+    h2 {
+        margin: 2rem 0 0.5rem;
+        font-size: clamp(1.5rem, 3vw, 2.25rem);
+        font-weight: 700;
+    }
+
+    p {
+        margin: 0 0 2rem;
+        color: var(--muted-foreground);
+    }
+</style>

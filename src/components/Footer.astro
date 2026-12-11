@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import GiantName from "./GiantName.astro";
 import { getLangFromUrl, t, getLocalizedPath, defaultLang, type Lang } from "../i18n/ui";
 
 const lang = getLangFromUrl(Astro.url);
@@ -21,104 +22,135 @@ const socialLinks = [
 ];
 ---
 
-<footer
-    class="bg-darkAlt dark:bg-darkOff px-6 sm:px-8 py-10 sm:py-20 text-sm sm:text-base"
-    role="contentinfo"
->
-    <ul class="flex flex-wrap justify-center gap-4 sm:gap-10 list-none text-center">
-        <li>
+<footer class="site-footer band pad" role="contentinfo">
+    <div class="foot-row">
+        <ul class="foot-links">
+            <li class="wide-only"><a href={localizedHref("/")}>{t(lang, "nav.home")}</a></li>
+            <li class="wide-only">
+                <a href="https://blog.jannikmenzel.me/">{t(lang, "nav.blog")}</a>
+            </li>
+            <li><a href={localizedHref("/impressum/")}>{t(lang, "nav.impressum")}</a></li>
+            <li><a href={localizedHref("/datenschutz/")}>{t(lang, "nav.datenschutz")}</a></li>
+        </ul>
+        <div class="foot-social">
+            {
+                socialLinks.map((link) => (
+                    <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={link.label}
+                        class="icon-btn"
+                    >
+                        {link.icon === "telegram" ? (
+                            <svg
+                                viewBox="0 0 24 24"
+                                class="h-5 w-5"
+                                fill="currentColor"
+                                aria-hidden="true"
+                            >
+                                <path d="M21.94 4.11c.27-1.02-.7-1.87-1.67-1.5L2.4 9.68c-1.05.4-1.03 1.9.03 2.27l4.4 1.52 1.7 5.46c.2.65 1.03.83 1.5.33l2.4-2.55 4.5 3.32c.8.6 1.96.16 2.16-.82L21.94 4.11ZM8.5 13.06l9.3-6.4c.2-.14.42.13.24.3l-7.72 7.1a1.1 1.1 0 0 0-.33.62l-.28 2.15-1.21-3.77Z" />
+                            </svg>
+                        ) : (
+                            <Icon name={link.icon} class="h-5 w-5" />
+                        )}
+                    </a>
+                ))
+            }
             <a
-                href={localizedHref("/")}
-                class="text-light text-sm sm:text-base underline hover:text-accent"
-                >{t(lang, "nav.home")}</a
+                href="#"
+                data-user="kontakt"
+                data-domain="jannikmenzel.me"
+                aria-label={t(lang, "accessibility.email")}
+                class="icon-btn"
             >
-        </li>
-        <li>
-            <a
-                href="https://blog.jannikmenzel.me/"
-                class="text-light text-sm sm:text-base underline hover:text-accent"
-                >{t(lang, "nav.blog")}</a
-            >
-        </li>
-        <li>
-            <a
-                href={localizedHref("/impressum/")}
-                class="text-light text-sm sm:text-base underline hover:text-accent"
-            >
-                {t(lang, "nav.impressum")}
+                <Icon name="lucide:mail" class="h-5 w-5" />
             </a>
-        </li>
-        <li>
-            <a
-                href={localizedHref("/datenschutz/")}
-                class="text-light text-sm sm:text-base underline hover:text-accent"
-            >
-                {t(lang, "nav.datenschutz")}
-            </a>
-        </li>
-    </ul>
-    <div class="flex justify-center gap-6 my-8 sm:my-10">
-        {
-            socialLinks.map((link) => (
-                <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={link.label}
-                    class="text-light transition-colors duration-200 hover:text-accent"
-                >
-                    {link.icon === "telegram" ? (
-                        <svg
-                            viewBox="0 0 24 24"
-                            class="h-6 w-6 sm:h-7 sm:w-7"
-                            fill="currentColor"
-                            aria-hidden="true"
-                        >
-                            <path d="M21.94 4.11c.27-1.02-.7-1.87-1.67-1.5L2.4 9.68c-1.05.4-1.03 1.9.03 2.27l4.4 1.52 1.7 5.46c.2.65 1.03.83 1.5.33l2.4-2.55 4.5 3.32c.8.6 1.96.16 2.16-.82L21.94 4.11ZM8.5 13.06l9.3-6.4c.2-.14.42.13.24.3l-7.72 7.1a1.1 1.1 0 0 0-.33.62l-.28 2.15-1.21-3.77Z" />
-                        </svg>
-                    ) : (
-                        <Icon name={link.icon} class="h-6 w-6 sm:h-7 sm:w-7" />
-                    )}
-                </a>
-            ))
-        }
-        <a
-            href="#"
-            id="footer-email-link"
-            data-user="kontakt"
-            data-domain="jannikmenzel.me"
-            aria-label={t(lang, "accessibility.email")}
-            class="text-light transition-colors duration-200 hover:text-accent"
-        >
-            <Icon name="lucide:mail" class="h-6 w-6 sm:h-7 sm:w-7" />
-        </a>
+        </div>
     </div>
-    <p class="text-lightOff text-center text-sm sm:text-base">
-        &copy; Copyright {" "}
-        <a
-            href={localizedHref("/")}
-            class="text-light text-sm sm:text-base underline hover:text-accent">Jannik Menzel</a
-        >{" "}
-        | {t(lang, "footer.copyright")} |
-        <a
-            href={languageSwitchHref}
-            id="footer-language-switch"
-            data-lang={otherLang}
-            class="text-light text-sm sm:text-base underline hover:text-accent"
-            >{t(lang, "footer.switchTo")} {otherLang === "en" ? "English" : "Deutsch"}</a
+    <p class="foot-copy mono">
+        &copy;<span class="wide-only"> Copyright</span>
+        <a href={localizedHref("/")}>Jannik Menzel</a><span class="wide-only">
+            | {t(lang, "footer.copyright")}</span
+        > |
+        <a href={languageSwitchHref} id="footer-language-switch" data-lang={otherLang}
+            ><span class="wide-only">{t(lang, "footer.switchTo")} </span>{
+                otherLang === "en" ? "English" : "Deutsch"
+            }</a
         >
     </p>
+    <GiantName class="foot-name" />
 </footer>
 
-<script is:inline>
-    const footerEmailLink = document.getElementById("footer-email-link");
-    if (footerEmailLink instanceof HTMLAnchorElement) {
-        const user = footerEmailLink.dataset.user;
-        const domain = footerEmailLink.dataset.domain;
-        if (user && domain) {
-            footerEmailLink.href = `mailto:${user}@${domain}`;
+<style>
+    .site-footer {
+        padding-top: var(--space-xl);
+        padding-bottom: env(safe-area-inset-bottom);
+        overflow: hidden;
+    }
+
+    .foot-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--space-m) var(--space-l);
+    }
+
+    .foot-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.75rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-weight: 500;
+    }
+
+    .foot-links a,
+    .foot-copy a {
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    .foot-social {
+        display: flex;
+        gap: 0.25rem;
+    }
+
+    .site-footer a:hover {
+        color: var(--red);
+    }
+
+    .foot-copy {
+        margin-top: var(--space-m);
+        color: var(--band-muted);
+    }
+
+    .foot-copy a {
+        color: var(--band-foreground);
+    }
+
+    .site-footer :global(.foot-name) {
+        margin-top: var(--space-xl);
+    }
+
+    @media (max-width: 640px) {
+        .wide-only {
+            display: none;
+        }
+
+        .foot-links {
+            flex-wrap: nowrap;
+            white-space: nowrap;
         }
     }
+</style>
+
+<script is:inline>
+    document.querySelectorAll("a[data-user][data-domain]").forEach((link) => {
+        link.href = `mailto:${link.dataset.user}@${link.dataset.domain}`;
+    });
 
     const footerLanguageSwitch = document.getElementById("footer-language-switch");
     if (footerLanguageSwitch instanceof HTMLAnchorElement) {

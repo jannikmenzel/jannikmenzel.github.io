@@ -1,161 +1,35 @@
 ---
-import { ArrowUpRight } from "@lucide/astro";
-import { Image } from "astro:assets";
-import fsrLight from "../../images/mockups/fsr-mockup-light.png";
-import fsrDark from "../../images/mockups/fsr-mockup-dark.png";
-import ascii from "../../images/mockups/ascii-mockup.png";
-import asciiMobile from "../../images/mockups/ascii-mockup-mobile.png";
-import findora from "../../images/mockups/findora-mockup.png";
-import stura from "../../images/mockups/stura-mockup.png";
-import sturaMobile from "../../images/mockups/stura-mockup-mobile.png";
 import { getLangFromUrl, t } from "../../i18n/ui";
+import { portfolioProjects } from "../../data/portfolio";
+import ProjectRow from "../portfolio/ProjectRow.astro";
 
 const lang = getLangFromUrl(Astro.url);
+const featured = portfolioProjects.filter((project) => project.featured);
 ---
 
-<section class="py-16 sm:py-24 px-6 bg-backgroundAlt" aria-labelledby="portfolio-preview-title">
-    <div class="container">
-        <div class="max-w-7xl mx-auto mb-12 sm:mb-16 lg:mb-24">
-            <h2
-                id="portfolio-preview-title"
-                class="text-4xl font-black uppercase leading-[1.1] tracking-[-0.02em] text-background-foreground sm:text-5xl"
-            >
-                {t(lang, "portfolioPreview.title")}
-            </h2>
-            <div class="mt-4 h-1 w-24 bg-accent"></div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
-            <!-- Project 01 -->
-            <div class="md:col-span-4 md:mt-16 scrolling-section group">
-                <div class="aspect-[16/10] md:aspect-square overflow-hidden relative">
-                    <a
-                        href="https://www.stura.tu-dresden.de/"
-                        aria-label="Stura TU Dresden"
-                        class="block h-full w-full"
-                    >
-                        <Image
-                            src={stura}
-                            alt=""
-                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 hidden md:block"
-                        />
-                        <Image
-                            src={sturaMobile}
-                            alt=""
-                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 md:hidden"
-                        />
-                    </a>
-                    <div
-                        class="absolute inset-0 bg-primary/8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                    >
-                    </div>
-                </div>
-                <div class="mt-8 flex justify-between items-start">
-                    <h3
-                        class="text-3xl font-bold transition-colors duration-300 group-hover:text-accent"
-                    >
-                        Stura TU Dresden
-                    </h3>
-                    <ArrowUpRight
-                        class="w-10 h-10 text-accent transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-                    />
-                </div>
-            </div>
-            <!-- Project 02 -->
-            <div class="md:col-span-8 scrolling-section group">
-                <div class="aspect-[16/10] overflow-hidden relative">
-                    <a href="https://findora.de" aria-label="Findora" class="block h-full w-full">
-                        <Image
-                            src={findora}
-                            alt=""
-                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
-                    </a>
-                    <div
-                        class="absolute inset-0 bg-primary/8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                    >
-                    </div>
-                </div>
-                <div class="mt-8 flex justify-between items-start">
-                    <h3
-                        class="text-3xl font-bold transition-colors duration-300 group-hover:text-accent"
-                    >
-                        Findora
-                    </h3>
-                    <ArrowUpRight
-                        class="w-10 h-10 text-accent transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-                    />
-                </div>
-            </div>
-            <!-- Project 03 -->
-            <div class="md:col-span-8 md:mt-16 scrolling-section group">
-                <div class="aspect-[16/10] overflow-hidden relative">
-                    <a
-                        href="https://ifsr.de"
-                        aria-label="FSR Informatik TU Dresden"
-                        class="block h-full w-full"
-                    >
-                        <Image
-                            src={fsrLight}
-                            alt=""
-                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 dark:hidden"
-                        />
-                        <Image
-                            src={fsrDark}
-                            alt=""
-                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 hidden dark:block"
-                        />
-                    </a>
-                    <div
-                        class="absolute inset-0 bg-primary/8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                    >
-                    </div>
-                </div>
-                <div class="mt-8 flex justify-between items-start">
-                    <h3
-                        class="text-3xl font-bold transition-colors duration-300 group-hover:text-accent"
-                    >
-                        FSR Informatik TU Dresden
-                    </h3>
-                    <ArrowUpRight
-                        class="w-10 h-10 text-accent transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-                    />
-                </div>
-            </div>
-            <!-- Project 04 -->
-            <div class="md:col-span-4 md:mt-24 scrolling-section group">
-                <div class="aspect-[16/10] md:aspect-square overflow-hidden relative">
-                    <a
-                        href="https://ascii-dresden.de/"
-                        aria-label="Ascii Dresden"
-                        class="block h-full w-full"
-                    >
-                        <Image
-                            src={ascii}
-                            alt=""
-                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 hidden md:block"
-                        />
-                        <Image
-                            src={asciiMobile}
-                            alt=""
-                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 md:hidden"
-                        />
-                    </a>
-                    <div
-                        class="absolute inset-0 bg-primary/8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                    >
-                    </div>
-                </div>
-                <div class="mt-8 flex justify-between items-start">
-                    <h3
-                        class="text-3xl font-bold transition-colors duration-300 group-hover:text-accent"
-                    >
-                        Ascii Dresden
-                    </h3>
-                    <ArrowUpRight
-                        class="w-10 h-10 text-accent transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-                    />
-                </div>
-            </div>
-        </div>
+<section class="pad section" aria-labelledby="portfolio-preview-title">
+    <div class="sec-head">
+        <h2 id="portfolio-preview-title">{t(lang, "portfolioPreview.title")}</h2>
+        <p class="sub">{t(lang, "portfolio.subtitle")}</p>
     </div>
+    {featured.map((project, i) => <ProjectRow project={project} flip={i % 2 === 1} />)}
 </section>
+
+<style>
+    .sec-head {
+        border-bottom: 0;
+    }
+
+    .sub {
+        max-width: 40ch;
+        margin: 0;
+        color: var(--muted-foreground);
+        text-align: right;
+    }
+
+    @media (max-width: 640px) {
+        .sub {
+            display: none;
+        }
+    }
+</style>

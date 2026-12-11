@@ -1,0 +1,79 @@
+---
+interface Props {
+    class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={["clip", className]} aria-hidden="true">
+    <div class="giant-name" data-fit><span>Jannik Menzel</span></div>
+</div>
+
+<style>
+    .clip {
+        overflow: hidden;
+    }
+
+    .giant-name {
+        font-size: 14.2vw;
+        font-weight: 800;
+        line-height: 0.78;
+        letter-spacing: -0.018em;
+        white-space: nowrap;
+        padding-bottom: 0.06em;
+    }
+
+    .giant-name span {
+        display: inline-block;
+        transition: transform 1.2s var(--ease-out);
+    }
+
+    :global(html.js) .giant-name:not(:global(.in)) span {
+        transform: translateY(105%);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        :global(html.js) .giant-name:not(:global(.in)) span {
+            transform: none;
+        }
+    }
+</style>
+
+<script>
+    const names = document.querySelectorAll<HTMLElement>("[data-fit]");
+
+    const fitNames = () => {
+        names.forEach((el) => {
+            const span = el.firstElementChild as HTMLElement | null;
+            const box = el.parentElement;
+            if (!span || !box) return;
+            el.style.fontSize = "100px";
+            const width = span.getBoundingClientRect().width;
+            if (width) el.style.fontSize = `${(100 * box.clientWidth * 0.995) / width}px`;
+        });
+    };
+
+    let lastWidth = 0;
+    const refit = () => {
+        const width = document.documentElement.clientWidth;
+        if (width === lastWidth) return;
+        lastWidth = width;
+        fitNames();
+    };
+
+    document.fonts.ready.then(fitNames);
+    new ResizeObserver(refit).observe(document.documentElement);
+
+    const reveal = new IntersectionObserver(
+        (entries) =>
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("in");
+                    reveal.unobserve(entry.target);
+                }
+            }),
+        { threshold: 0.2 }
+    );
+    names.forEach((el) => reveal.observe(el));
+</script>

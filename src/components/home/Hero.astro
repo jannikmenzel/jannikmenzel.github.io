@@ -1,140 +1,218 @@
 ---
-import profileImage from "../../images/avatar.jpg";
-import { Image } from "astro:assets";
-import { Icon } from "astro-icon/components";
 import { getLangFromUrl, t, getLocalizedPath } from "../../i18n/ui";
+import { logoBlocks } from "../../data/blocks";
+import GiantName from "../GiantName.astro";
 
 const lang = getLangFromUrl(Astro.url);
 
-function localizedHref(href: string): string {
-    return getLocalizedPath(lang, href);
-}
-
-const titleText = t(lang, "hero.title");
-const sepIndex = titleText.indexOf(" & ");
-const titleStart = sepIndex >= 0 ? titleText.slice(0, sepIndex) : titleText;
-const titleEnd = sepIndex >= 0 ? titleText.slice(sepIndex + 3) : "";
-
-const socialLinks = [
-    { icon: "lucide:linkedin", href: "https://linkedin.com/in/jannik-menzel", label: "LinkedIn" },
-    { icon: "lucide:instagram", href: "https://instagram.com/jnk.mnz", label: "Instagram" },
-    { icon: "lucide:github", href: "https://github.com/jannikmenzel", label: "GitHub" },
-    { icon: "telegram", href: "https://t.me/jannikmenzel", label: "Telegram" },
+const entry = [
+    ["scaleX(0)", "left"],
+    ["scaleY(0)", "top"],
+    ["scaleY(0)", "bottom"],
+    ["scaleY(0)", "bottom"],
+    ["scaleX(0)", "right"],
+    ["scaleY(0)", "top"],
+    ["scaleY(0)", "bottom"],
 ];
 ---
 
-<div class="container relative bg-background font-sans">
-    <section
-        class="flex flex-col-reverse lg:flex-row items-center justify-center xl:justify-between gap-6 sm:gap-8 lg:gap-8 xl:gap-16 px-6 pt-16 pb-20 lg:py-28 xl:py-32 scrolling-section"
-        aria-labelledby="hero-title"
-    >
-        <!-- Textbereich -->
-        <div class="w-full max-w-2xl">
-            <h1
-                id="hero-title"
-                class="mb-5 text-center text-4xl font-black uppercase leading-[1.05] tracking-tight text-primary xs:text-5xl sm:text-6xl md:text-7xl xl:text-[5.75rem] lg:text-left"
-            >
-                {titleStart}{
-                    titleEnd && (
-                        <>
-                            {" "}
-                            <span class="text-accent">&amp;</span> {titleEnd}
-                        </>
-                    )
+<section class="hero pad" data-hero aria-labelledby="hero-title">
+    <div class="hero-top">
+        <svg class="blocks" viewBox="18 33 242 111" aria-hidden="true" shape-rendering="crispEdges">
+            <g class="shadow" transform="translate(8 8)">
+                {logoBlocks.map(([x, y, w, h]) => <rect x={x} y={y} width={w} height={h} />)}
+            </g>
+            <g class="front">
+                {
+                    logoBlocks.map(([x, y, w, h], i) => (
+                        <rect
+                            x={x}
+                            y={y}
+                            width={w}
+                            height={h}
+                            class:list={[{ red: i === 4 }]}
+                            style={`--from:${entry[i][0]};--origin:${entry[i][1]};--delay:${(0.12 + i * 0.09).toFixed(2)}s`}
+                        />
+                    ))
                 }
-            </h1>
-            <p
-                class="mx-auto max-w-xl text-center font-light text-base opacity-80 sm:text-lg xl:text-xl lg:mx-0 lg:text-left"
-            >
-                {t(lang, "hero.description")}
-            </p>
-
-            <!-- CTA Buttons -->
-            <div
-                class="mt-8 flex flex-col items-center gap-6 lg:flex-row lg:items-center lg:justify-start"
-            >
-                <div class="flex flex-wrap items-center justify-center gap-4 lg:justify-start">
-                    <a
-                        href={localizedHref("/portfolio/")}
-                        class="btn btn-primary px-8 py-3"
-                        aria-label={t(lang, "hero.ctaPortfolio")}>{t(lang, "hero.ctaPortfolio")}</a
-                    >
-                    <a
-                        href="https://blog.jannikmenzel.me/"
-                        class="btn btn-secondary px-8 py-3"
-                        aria-label={t(lang, "hero.ctaBlog")}>{t(lang, "hero.ctaBlog")}</a
-                    >
-                </div>
-
-                <div class="hidden h-8 w-px bg-border lg:block"></div>
-
-                <!-- Social Links -->
-                <div class="flex items-center justify-center gap-3 lg:justify-start">
-                    {
-                        socialLinks.map((link) => (
-                            <a
-                                href={link.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={link.label}
-                                class="flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground transition-colors duration-200 hover:border-accent hover:text-accent"
-                            >
-                                {link.icon === "telegram" ? (
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        class="h-5 w-5"
-                                        fill="currentColor"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M21.94 4.11c.27-1.02-.7-1.87-1.67-1.5L2.4 9.68c-1.05.4-1.03 1.9.03 2.27l4.4 1.52 1.7 5.46c.2.65 1.03.83 1.5.33l2.4-2.55 4.5 3.32c.8.6 1.96.16 2.16-.82L21.94 4.11ZM8.5 13.06l9.3-6.4c.2-.14.42.13.24.3l-7.72 7.1a1.1 1.1 0 0 0-.33.62l-.28 2.15-1.21-3.77Z" />
-                                    </svg>
-                                ) : (
-                                    <Icon name={link.icon} class="h-5 w-5" />
-                                )}
-                            </a>
-                        ))
-                    }
-                    <a
-                        href="#"
-                        id="hero-email-link"
-                        data-user="kontakt"
-                        data-domain="jannikmenzel.me"
-                        aria-label={t(lang, "accessibility.email")}
-                        class="flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground transition-colors duration-200 hover:border-accent hover:text-accent"
-                    >
-                        <Icon name="lucide:mail" class="h-5 w-5" />
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Bild -->
-        <div class="flex w-full shrink-0 justify-center lg:w-auto lg:justify-end">
-            <div class="relative">
-                <div
-                    class="absolute -inset-2 rounded-full border-2 border-primary/20 border-t-accent animate-spin [animation-duration:20s]"
+            </g>
+        </svg>
+        <div class="lead">
+            <p class="lead-text">{t(lang, "hero.description")}</p>
+            <div class="cta">
+                <a href={getLocalizedPath(lang, "/portfolio/")} class="btn btn-primary"
+                    >{t(lang, "hero.ctaPortfolio")}</a
                 >
-                </div>
-                <Image
-                    src={profileImage}
-                    alt="Jannik Menzel"
-                    loading="eager"
-                    fetchpriority="high"
-                    decoding="sync"
-                    class="aspect-square w-64 rounded-full object-cover sm:w-72 md:w-80 xl:w-96"
-                />
+                <a href="https://blog.jannikmenzel.me/" class="btn btn-secondary"
+                    >{t(lang, "hero.ctaBlog")}</a
+                >
             </div>
         </div>
-    </section>
-</div>
+    </div>
+    <div class="rule">
+        <span class="mono subtitle">{t(lang, "hero.subtitle")}</span>
+        <h1 id="hero-title">{t(lang, "hero.title")}</h1>
+        <span class="mono">Dresden</span>
+    </div>
+    <GiantName class="hero-name" />
+</section>
+
+<style>
+    .hero {
+        display: grid;
+        grid-template-rows: 1fr auto auto;
+        min-height: min(calc(100svh - 4.75rem), 60vw);
+        padding-top: var(--space-xl);
+    }
+
+    .hero-top {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: var(--space-gutter);
+        align-items: start;
+    }
+
+    .blocks {
+        width: 100%;
+        max-width: clamp(33rem, 34vw, 64rem);
+        overflow: visible;
+    }
+
+    .blocks g {
+        transition: transform 0.6s var(--ease-out);
+    }
+
+    .front rect {
+        transform-box: fill-box;
+        transform-origin: var(--origin);
+        transition: transform 1s var(--ease-out) var(--delay, 0s);
+        fill: var(--foreground);
+    }
+
+    .shadow rect {
+        fill: var(--shade);
+    }
+
+    .front rect.red {
+        fill: var(--red);
+    }
+
+    :global(html.js) .hero:not(.in) .front rect {
+        transform: var(--from);
+    }
+
+    .lead {
+        max-width: 36rem;
+        padding-top: var(--space-m);
+    }
+
+    .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-xs);
+        margin-top: var(--space-m);
+    }
+
+    .rule {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: var(--space-s);
+        margin-top: var(--space-l);
+        padding-top: var(--space-xs);
+        border-top: 1px solid var(--border);
+        color: var(--muted-foreground);
+    }
+
+    .rule h1 {
+        margin: 0;
+        color: var(--foreground);
+        font-size: clamp(1.0625rem, 1.6vw, 1.375rem);
+        font-weight: 700;
+    }
+
+    .hero :global(.hero-name) {
+        margin-top: var(--space-s);
+    }
+
+    @media (max-width: 900px) {
+        .hero {
+            min-height: auto;
+            padding-top: var(--space-l);
+            padding-bottom: var(--space-xl);
+        }
+
+        .hero-top {
+            grid-template-columns: minmax(0, 1fr);
+            justify-items: center;
+            align-content: center;
+            gap: var(--space-l);
+            padding-bottom: var(--space-l);
+            text-align: center;
+        }
+
+        .blocks {
+            max-width: 22rem;
+        }
+
+        .lead {
+            padding-top: 0;
+        }
+
+        .cta {
+            justify-content: center;
+        }
+
+        .subtitle {
+            display: none;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .hero {
+            padding-top: var(--space-m);
+        }
+
+        .blocks {
+            max-width: min(18rem, 72vw);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .blocks g,
+        .front rect {
+            transition: none;
+        }
+
+        :global(html.js) .hero:not(.in) .front rect {
+            transform: none;
+        }
+    }
+</style>
 
 <script>
-    const emailLink = document.getElementById("hero-email-link");
-    if (emailLink instanceof HTMLAnchorElement) {
-        const user = emailLink.dataset.user;
-        const domain = emailLink.dataset.domain;
-        if (user && domain) {
-            emailLink.href = `mailto:${user}@${domain}`;
+    const hero = document.querySelector<HTMLElement>("[data-hero]");
+    if (hero) {
+        const front = hero.querySelector<SVGGElement>(".front");
+        const name = hero.querySelector("[data-fit]");
+
+        requestAnimationFrame(() =>
+            requestAnimationFrame(() => {
+                hero.classList.add("in");
+                name?.classList.add("in");
+            })
+        );
+
+        const canTrack =
+            matchMedia("(pointer: fine)").matches &&
+            !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (canTrack && front) {
+            hero.addEventListener("pointermove", (event) => {
+                const x = (event.clientX / innerWidth - 0.5) * 2;
+                const y = (event.clientY / innerHeight - 0.5) * 2;
+                front.style.transform = `translate(${x * 4}px, ${y * 4}px)`;
+            });
         }
     }
 </script>

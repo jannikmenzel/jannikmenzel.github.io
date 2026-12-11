@@ -1,0 +1,12 @@
+---
+import BlockMark from "./BlockMark.astro";
+import { headShapes, logoBlocks } from "../data/blocks";
+
+interface Props {
+    variant: keyof typeof headShapes;
+}
+
+const { variant } = Astro.props;
+---
+
+<BlockMark shapes={[...headShapes[variant], logoBlocks]} class="head-mark" autoplay />

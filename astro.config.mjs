@@ -11,6 +11,10 @@ export default defineConfig({
     base: "/",
     output: "static",
     trailingSlash: "always",
+    prefetch: {
+        prefetchAll: true,
+        defaultStrategy: "hover",
+    },
     redirects: blogRedirects,
     integrations: [
         icon(),

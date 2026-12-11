@@ -1,7 +1,8 @@
 ---
 import Hero from "../components/home/Hero.astro";
 import Layout from "../layouts/Layout.astro";
-import Carousel from "../components/home/Carousel.astro";
+import Ticker from "../components/home/Ticker.astro";
+import Statement from "../components/home/Statement.astro";
 import PortfolioPreview from "../components/home/PortfolioPreview.astro";
 import Services from "../components/home/Services.astro";
 import Contact from "../components/home/Contact.astro";
@@ -38,7 +39,8 @@ const description = t(lang, "hero.description");
     }}
 >
     <Hero />
-    <Carousel />
+    <Ticker />
+    <Statement />
     <PortfolioPreview />
     <Services />
     <Contact />

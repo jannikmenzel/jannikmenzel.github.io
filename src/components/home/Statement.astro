@@ -1,0 +1,138 @@
+---
+import { getLangFromUrl, t } from "../../i18n/ui";
+
+const lang = getLangFromUrl(Astro.url);
+const words = t(lang, "statement.text").split(" ");
+---
+
+<div class="pin band" data-pin>
+    <div class="stage pad">
+        <figure>
+            <blockquote>
+                <p>
+                    {
+                        words.map((word) => (
+                            <>
+                                <span>{word}</span>{" "}
+                            </>
+                        ))
+                    }
+                </p>
+            </blockquote>
+            <figcaption class="mono">{t(lang, "statement.author")}</figcaption>
+        </figure>
+    </div>
+</div>
+
+<style>
+    .pin {
+        position: relative;
+        height: 240vh;
+    }
+
+    .stage {
+        position: sticky;
+        top: 0;
+        display: grid;
+        place-items: center;
+        height: 100svh;
+        background-image: radial-gradient(
+            circle at 1px 1px,
+            color-mix(in oklab, var(--band-foreground) 22%, transparent) 1.2px,
+            transparent 0
+        );
+        background-size: 28px 28px;
+    }
+
+    figure,
+    blockquote {
+        margin: 0;
+    }
+
+    figcaption {
+        margin-top: var(--space-m);
+        color: color-mix(in oklab, var(--band-foreground) 60%, transparent);
+    }
+
+    p {
+        max-width: 20ch;
+        margin: 0;
+        font-size: clamp(2rem, 5.2vw, 4.75rem);
+        font-weight: 700;
+        line-height: 1.06;
+        letter-spacing: -0.015em;
+        text-wrap: balance;
+    }
+
+    :global(html.js) span {
+        opacity: 0.14;
+        transition: opacity 0.25s;
+    }
+
+    :global(html.js) span:global(.on) {
+        opacity: 1;
+    }
+
+    @media (max-width: 1100px), (orientation: portrait) {
+        .pin {
+            height: auto;
+        }
+
+        .stage {
+            position: static;
+            height: auto;
+            padding-block: calc(var(--space-section) * 1.6);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .pin {
+            height: auto;
+        }
+
+        .stage {
+            position: static;
+            height: auto;
+            padding-block: 8rem;
+        }
+
+        :global(html.js) span {
+            opacity: 1;
+        }
+    }
+</style>
+
+<script>
+    const pin = document.querySelector<HTMLElement>("[data-pin]");
+    if (pin && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const words = [...pin.querySelectorAll("span")];
+        const stage = pin.querySelector<HTMLElement>(".stage");
+        const text = pin.querySelector("p");
+        let ticking = false;
+        const update = () => {
+            ticking = false;
+            let progress: number;
+            if (stage && getComputedStyle(stage).position === "sticky") {
+                const box = pin.getBoundingClientRect();
+                progress = -box.top / (box.height - innerHeight);
+            } else {
+                const box = (text ?? pin).getBoundingClientRect();
+                progress = (innerHeight * 0.85 - box.top) / (innerHeight * 0.35 + box.height);
+            }
+            progress = Math.min(1, Math.max(0, progress));
+            const lit = Math.round(progress * 1.15 * words.length);
+            words.forEach((word, i) => word.classList.toggle("on", i < lit));
+        };
+        addEventListener(
+            "scroll",
+            () => {
+                if (!ticking) {
+                    ticking = true;
+                    requestAnimationFrame(update);
+                }
+            },
+            { passive: true }
+        );
+        update();
+    }
+</script>

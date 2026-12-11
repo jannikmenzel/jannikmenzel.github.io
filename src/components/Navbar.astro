@@ -1,153 +1,202 @@
 ---
 import { Icon } from "astro-icon/components";
-import { Image } from "astro:assets";
-import logoLight from "../images/logo-light.svg";
-import logoDark from "../images/logo-dark.svg";
+import ThemeToggle from "./ThemeToggle.astro";
 import { getLangFromUrl, t, getLocalizedPath } from "../i18n/ui";
 
 const lang = getLangFromUrl(Astro.url);
 
 const navItems = [
-    { href: "/", labelKey: "nav.home" },
     { href: "/portfolio/", labelKey: "nav.portfolio" },
     { href: "/projects/", labelKey: "nav.projects" },
     { href: "/bookmarks/", labelKey: "nav.about" },
     { href: "https://blog.jannikmenzel.me/", labelKey: "nav.blog" },
+];
+
+const mobileItems = [
+    { href: "/", labelKey: "nav.home" },
+    ...navItems,
     { href: "/#contact", labelKey: "nav.contact" },
 ];
 
 function localizedHref(href: string): string {
     return href.startsWith("https://") ? href : getLocalizedPath(lang, href);
 }
+
+const current = Astro.url.pathname;
+const isCurrent = (href: string) =>
+    !href.startsWith("https://") && href !== "/" && current.startsWith(localizedHref(href));
 ---
 
-<header class="sticky top-0 z-50 border-b border-border bg-navbar/95 backdrop-blur" role="banner">
-    <nav
-        class="container mx-auto flex max-w-7xl items-center justify-between px-6 py-4"
-        aria-label={t(lang, "accessibility.nav")}
-    >
-        <div class="flex items-center gap-1">
-            <a
-                href={localizedHref("/")}
-                class="flex items-center gap-2 text-2xl font-bold text-foreground leading-none"
-            >
-                <Image
-                    src={logoLight}
-                    loading={"eager"}
-                    fetchpriority="high"
-                    decoding="sync"
-                    alt="Logo von Jannik Menzel"
-                    class="h-10 w-12 shrink-0 dark:hidden"
-                />
-                <Image
-                    src={logoDark}
-                    loading={"eager"}
-                    fetchpriority="high"
-                    decoding="sync"
-                    alt="Logo von Jannik Menzel"
-                    class="h-10 w-12 shrink-0 dark:block hidden"
-                />
-                <span>Jannik Menzel</span>
-            </a>
-        </div>
+<header class="site-header pad" role="banner">
+    <a href={localizedHref("/")} class="brand" aria-label="Jannik Menzel, Home"> Jannik Menzel </a>
 
-        <!-- Hamburger Button (Mobile) -->
-        <button
-            type="button"
-            class="lg:hidden p-2 cursor-pointer"
-            data-mobile-menu-toggle
-            data-label-open={t(lang, "accessibility.openMenu")}
-            data-label-close={t(lang, "accessibility.closeMenu")}
-            aria-label={t(lang, "accessibility.openMenu")}
-            aria-expanded="false"
-        >
-            <Icon name="lucide:menu" class="h-6 w-6 text-foreground" aria-hidden="true" />
-        </button>
-
-        <!-- Navigation -->
-        <ul class="hidden lg:flex items-center gap-10 list-none" data-mobile-menu>
+    <nav aria-label={t(lang, "accessibility.nav")} class="main-nav">
+        <ul>
             {
                 navItems.map((item) => (
                     <li>
                         <a
                             href={localizedHref(item.href)}
-                            class="font-light transition-colors duration-200 hover:text-accent hover:underline"
+                            aria-current={isCurrent(item.href) ? "page" : undefined}
                         >
                             {t(lang, item.labelKey)}
                         </a>
                     </li>
                 ))
             }
-            <li>
-                <button
-                    type="button"
-                    class="h-10 w-10 p-0 leading-none"
-                    data-theme-toggle
-                    aria-pressed="false"
-                    data-label-dark={t(lang, "accessibility.switchToDark")}
-                    data-label-light={t(lang, "accessibility.switchToLight")}
-                    aria-label={t(lang, "accessibility.switchToDark")}
-                >
-                    <span class="sr-only" data-theme-label>Dark mode</span>
-                    <Icon
-                        name="lucide:sun"
-                        class="hidden h-5 w-5 shrink-0"
-                        data-icon-sun
-                        aria-hidden="true"
-                    />
-                    <Icon
-                        name="lucide:moon"
-                        class="h-5 w-5 shrink-0"
-                        data-icon-moon
-                        aria-hidden="true"
-                    />
-                </button>
-            </li>
         </ul>
     </nav>
+
+    <div class="actions">
+        <ThemeToggle class="desktop-theme" />
+        <a href={localizedHref("/#contact")} class="btn btn-primary contact-btn">
+            {t(lang, "nav.contact")}
+            <Icon name="lucide:arrow-up-right" class="h-4 w-4" aria-hidden="true" />
+        </a>
+        <button
+            type="button"
+            class="icon-btn menu-btn"
+            data-mobile-menu-toggle
+            data-label-open={t(lang, "accessibility.openMenu")}
+            data-label-close={t(lang, "accessibility.closeMenu")}
+            aria-label={t(lang, "accessibility.openMenu")}
+            aria-expanded="false"
+        >
+            <Icon name="lucide:menu" class="h-6 w-6" aria-hidden="true" />
+        </button>
+    </div>
 </header>
 
-<!-- Mobile Menu (Overlay) -->
-<div
-    class="fixed inset-0 z-[60] bg-background/95 backdrop-blur-lg hidden flex-col pt-20 pb-6 px-6"
-    data-mobile-menu-overlay
->
-    <button
-        type="button"
-        class="absolute top-4 left-6 p-2 cursor-pointer"
-        data-theme-toggle
-        aria-pressed="false"
-        data-label-dark={t(lang, "accessibility.switchToDark")}
-        data-label-light={t(lang, "accessibility.switchToLight")}
-        aria-label={t(lang, "accessibility.switchToDark")}
-    >
-        <span class="sr-only" data-theme-label>Dark mode</span>
-        <Icon name="lucide:sun" class="hidden h-6 w-6 shrink-0" data-icon-sun aria-hidden="true" />
-        <Icon name="lucide:moon" class="h-6 w-6 shrink-0" data-icon-moon aria-hidden="true" />
-    </button>
-    <button
-        type="button"
-        class="absolute top-4 right-6 p-2 cursor-pointer"
-        data-mobile-menu-close
-        aria-label={t(lang, "accessibility.closeMenu")}
-    >
-        <Icon name="lucide:x" class="h-6 w-6 text-foreground" aria-hidden="true" />
-    </button>
-    <ul class="flex flex-col gap-4 list-none">
+<div class="mobile-menu pad hidden" data-mobile-menu-overlay>
+    <div class="mobile-top">
+        <ThemeToggle size="h-6 w-6" />
+        <button
+            type="button"
+            class="icon-btn"
+            data-mobile-menu-close
+            aria-label={t(lang, "accessibility.closeMenu")}
+        >
+            <Icon name="lucide:x" class="h-6 w-6" aria-hidden="true" />
+        </button>
+    </div>
+    <ul>
         {
-            navItems.map((item) => (
+            mobileItems.map((item) => (
                 <li>
-                    <a
-                        href={localizedHref(item.href)}
-                        class="font-light text-lg block w-full p-3 rounded transition-colors hover:bg-border hover:text-accent"
-                    >
-                        {t(lang, item.labelKey)}
-                    </a>
+                    <a href={localizedHref(item.href)}>{t(lang, item.labelKey)}</a>
                 </li>
             ))
         }
     </ul>
 </div>
+
+<style>
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-block: 1rem;
+        background: var(--navbar);
+        backdrop-filter: blur(10px);
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        min-height: 2.75rem;
+        font-weight: 700;
+        font-size: 1.375rem;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .main-nav ul {
+        display: flex;
+        gap: clamp(1rem, 2.4vw, 2rem);
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .main-nav a {
+        font-weight: 500;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    .main-nav a:hover,
+    .main-nav a[aria-current="page"] {
+        color: var(--accent);
+    }
+
+    .actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .menu-btn {
+        display: none;
+    }
+
+    .mobile-menu {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        flex-direction: column;
+        padding-block: 1rem max(2rem, env(safe-area-inset-bottom));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--band);
+        color: var(--band-foreground);
+    }
+
+    .mobile-top {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 2rem;
+    }
+
+    .mobile-menu ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .mobile-menu a {
+        display: block;
+        padding-block: 0.5rem;
+        font-size: clamp(2rem, 9vw, 3rem);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.015em;
+        text-decoration: none;
+    }
+
+    .mobile-menu a:hover {
+        color: var(--red);
+    }
+
+    @media (max-width: 900px) {
+        .main-nav,
+        .contact-btn {
+            display: none;
+        }
+
+        .actions > :global(.desktop-theme) {
+            display: none;
+        }
+
+        .menu-btn {
+            display: grid;
+        }
+    }
+</style>
 
 <script is:inline>
     (() => {
@@ -160,7 +209,6 @@ function localizedHref(href: string): string {
             buttons.forEach((button) => {
                 const sunIcon = button.querySelector("[data-icon-sun]");
                 const moonIcon = button.querySelector("[data-icon-moon]");
-                const themeLabel = button.querySelector("[data-theme-label]");
 
                 button.setAttribute("aria-pressed", String(isDark));
                 button.setAttribute(
@@ -172,10 +220,6 @@ function localizedHref(href: string): string {
                 if (sunIcon && moonIcon) {
                     sunIcon.classList.toggle("hidden", !isDark);
                     moonIcon.classList.toggle("hidden", isDark);
-                }
-
-                if (themeLabel) {
-                    themeLabel.textContent = isDark ? "Light mode" : "Dark mode";
                 }
             });
         };
@@ -279,23 +323,9 @@ function localizedHref(href: string): string {
         }
 
         window.addEventListener("resize", () => {
-            if (window.innerWidth >= 1024) {
+            if (window.innerWidth > 900) {
                 closeMobileMenu();
             }
         });
-
-        const observer = new MutationObserver(() => {
-            const isHamburgerVisible =
-                mobileMenuToggle && window.getComputedStyle(mobileMenuToggle).display !== "none";
-            if (!isHamburgerVisible) {
-                closeMobileMenu();
-            }
-        });
-        if (mobileMenuToggle) {
-            observer.observe(mobileMenuToggle, {
-                attributes: true,
-                attributeFilter: ["style", "class"],
-            });
-        }
     })();
 </script>

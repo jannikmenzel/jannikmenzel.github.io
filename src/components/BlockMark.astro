@@ -1,0 +1,74 @@
+---
+import { logoBlocks, type Block } from "../data/blocks";
+
+interface Props {
+    shapes: Block[][];
+    class?: string;
+    autoplay?: boolean;
+}
+
+const { shapes, class: className, autoplay = false } = Astro.props;
+---
+
+<svg
+    class:list={["block-mark", className]}
+    viewBox="18 33 234 103"
+    shape-rendering="crispEdges"
+    aria-hidden="true"
+    data-shapes={JSON.stringify(shapes)}
+    data-autoplay={autoplay ? "" : undefined}
+>
+    {
+        logoBlocks.map(([x, y, w, h], i) => (
+            <rect x={x} y={y} width={w} height={h} class:list={[{ red: i === 4 }]} />
+        ))
+    }
+</svg>
+
+<style>
+    .block-mark {
+        display: block;
+        height: auto;
+        aspect-ratio: 234 / 103;
+        fill: currentColor;
+    }
+
+    .red {
+        fill: var(--red);
+    }
+</style>
+
+<script>
+    import { createMorph } from "../scripts/morph";
+    import type { Block } from "../data/blocks";
+
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    document.querySelectorAll<SVGSVGElement>("[data-shapes][data-autoplay]").forEach((svg) => {
+        const shapes: Block[][] = JSON.parse(svg.dataset.shapes ?? "[]");
+        const morph = createMorph([...svg.querySelectorAll<SVGRectElement>("rect")]);
+        let step = -1;
+        let delay: number | undefined;
+        let timer: number | undefined;
+
+        const next = () => {
+            step = (step + 1) % shapes.length;
+            morph(shapes[step]);
+        };
+
+        if (calm) {
+            next();
+            return;
+        }
+
+        new IntersectionObserver((entries) =>
+            entries.forEach((entry) => {
+                window.clearTimeout(delay);
+                window.clearInterval(timer);
+                if (!entry.isIntersecting) return;
+                delay = window.setTimeout(next, 300);
+                timer = window.setInterval(next, 3000);
+            })
+        ).observe(svg);
+    });
+</script>

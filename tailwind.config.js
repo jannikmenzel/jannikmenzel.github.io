@@ -8,12 +8,6 @@ export default {
             colors: {
                 white: "var(--white)",
                 black: "var(--black)",
-                light: "var(--light)",
-                lightOff: "var(--light-off)",
-                dark: "var(--dark)",
-                darkOff: "var(--dark-off)",
-                lightAlt: "var(--light-alt)",
-                darkAlt: "var(--dark-alt)",
                 background: {
                     DEFAULT: "var(--background)",
                     foreground: "var(--foreground)",
@@ -49,9 +43,9 @@ export default {
                 sm: "calc(var(--radius) - 4px)",
             },
             fontFamily: {
-                display: ["var(--font-epilogue)", "serif"],
-                sans: ["var(--font-poppins)", "sans-serif"],
-                mono: ["var(--font-jetbrains)", "monospace"],
+                display: ["var(--font-sans)"],
+                sans: ["var(--font-sans)"],
+                mono: ["var(--font-mono)"],
             },
         },
     },

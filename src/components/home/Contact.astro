@@ -1,284 +1,389 @@
 ---
 import { Image } from "astro:assets";
 import profileImage from "../../images/profile.jpg";
-import { getLangFromUrl, t } from "../../i18n/ui";
+import { Icon } from "astro-icon/components";
+import { getLangFromUrl, getLocalizedPath, t } from "../../i18n/ui";
 
 const lang = getLangFromUrl(Astro.url);
 ---
 
-<section id="contact" class="py-16 sm:py-24 px-6 bg-backgroundAlt" aria-labelledby="contact-title">
-    <div class="container">
-        <div class="max-w-7xl mx-auto mb-12 sm:mb-16 lg:mb-24">
-            <h2
-                id="contact-title"
-                class="text-4xl font-black uppercase leading-[1.1] tracking-[-0.02em] text-background-foreground sm:text-5xl"
-            >
-                {t(lang, "contact.title")}
-            </h2>
-            <div class="mt-4 h-1 w-24 bg-accent"></div>
-        </div>
+<section id="contact" class="pad section" aria-labelledby="contact-title">
+    <div class="sec-head">
+        <h2 id="contact-title">{t(lang, "contact.title")}</h2>
+    </div>
 
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_360px]">
-            <form
-                id="contact-form"
-                class="order-2 flex flex-col gap-6 border border-border bg-background px-6 py-8 sm:px-8 scrolling-section lg:order-1"
-                action="https://n8n.jannikmenzel.me/webhook/kontakt"
-                method="POST"
-                data-sending={t(lang, "contact.sending")}
-                data-error-prefix={t(lang, "contact.errorPrefix")}
-                data-error-generic={t(lang, "contact.errorGeneric")}
-                data-success={t(lang, "contact.success")}
-            >
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="group">
-                        <label
-                            for="name"
-                            class="font-label text-[0.9rem] uppercase tracking-widest mb-2 block"
-                            >{t(lang, "contact.name")}</label
-                        >
-                        <input
-                            id="name"
-                            name="name"
-                            type="text"
-                            required
-                            aria-required="true"
-                            aria-label={t(lang, "contact.name")}
-                            placeholder={t(lang, "contact.placeholder.name")}
-                            class="w-full bg-backgroundAlt border-[0.5px] border-zinc-700/10 rounded-none px-4 py-3 font-body text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
-                        />
-                    </div>
+    <div class="grid">
+        <form
+            id="contact-form"
+            class="form panel"
+            action="https://n8n.jannikmenzel.me/webhook/kontakt"
+            method="POST"
+            data-sending={t(lang, "contact.sending")}
+            data-error-prefix={t(lang, "contact.errorPrefix")}
+            data-error-generic={t(lang, "contact.errorGeneric")}
+            data-success={t(lang, "contact.success")}
+        >
+            <div class="field">
+                <label for="name">{t(lang, "contact.name")}</label>
+                <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    aria-required="true"
+                    autocomplete="name"
+                    placeholder={t(lang, "contact.placeholder.name")}
+                />
+            </div>
 
-                    <div class="group">
-                        <label
-                            for="email"
-                            class="font-label text-[0.9rem] uppercase tracking-widest mb-2 block"
-                            >{t(lang, "contact.email")}</label
-                        >
-                        <input
-                            id="email"
-                            name="email"
-                            type="email"
-                            required
-                            aria-required="true"
-                            aria-label={t(lang, "contact.email")}
-                            placeholder={t(lang, "contact.placeholder.email")}
-                            class="w-full bg-backgroundAlt border-[0.5px] border-zinc-700/10 rounded-none px-4 py-3 font-body text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
-                        />
-                    </div>
-                </div>
+            <div class="field">
+                <label for="email">{t(lang, "contact.email")}</label>
+                <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    aria-required="true"
+                    autocomplete="email"
+                    placeholder={t(lang, "contact.placeholder.email")}
+                />
+            </div>
 
-                <div class="group">
-                    <label
-                        for="subject"
-                        class="font-label text-[0.9rem] uppercase tracking-widest mb-2 block"
-                        >{t(lang, "contact.subject")}</label
-                    >
-                    <input
-                        id="subject"
-                        name="subject"
-                        type="text"
-                        required
-                        aria-required="true"
-                        aria-label={t(lang, "contact.subject")}
-                        placeholder={t(lang, "contact.placeholder.subject")}
-                        class="w-full bg-backgroundAlt border-[0.5px] border-zinc-700/10 rounded-none px-4 py-3 font-body text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
-                    />
-                </div>
+            <div class="field wide">
+                <label for="subject">{t(lang, "contact.subject")}</label>
+                <input
+                    id="subject"
+                    name="subject"
+                    type="text"
+                    required
+                    aria-required="true"
+                    placeholder={t(lang, "contact.placeholder.subject")}
+                />
+            </div>
 
-                <div class="group flex flex-1 flex-col">
-                    <label
-                        for="message"
-                        class="font-label text-[0.9rem] uppercase tracking-widest mb-2 block"
-                        >{t(lang, "contact.message")}</label
-                    >
-                    <textarea
-                        id="message"
-                        name="message"
-                        required
-                        aria-required="true"
-                        aria-label={t(lang, "contact.message")}
-                        placeholder={t(lang, "contact.placeholder.message")}
-                        rows="5"
-                        class="w-full flex-1 bg-backgroundAlt border-[0.5px] border-zinc-700/10 rounded-none px-4 py-3 font-body text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary resize-none"
-                    ></textarea>
-                </div>
+            <div class="field wide">
+                <label for="message">{t(lang, "contact.message")}</label>
+                <textarea
+                    id="message"
+                    name="message"
+                    required
+                    aria-required="true"
+                    placeholder={t(lang, "contact.placeholder.message")}
+                    rows="5"></textarea>
+            </div>
 
-                <input type="hidden" name="lang" value={lang} aria-hidden="true" />
+            <input type="hidden" name="lang" value={lang} aria-hidden="true" />
 
-                <div
-                    class="absolute left-[-9999px] top-auto h-0 w-0 overflow-hidden"
+            <div class="trap" aria-hidden="true">
+                <label for="website">Website</label>
+                <input
+                    id="website"
+                    name="_gotcha"
+                    type="text"
                     aria-hidden="true"
-                >
-                    <label for="website">Website</label>
+                    autocomplete="off"
+                    tabindex="-1"
+                    spellcheck="false"
+                />
+            </div>
+
+            <div class="wide submit">
+                <div class="consent">
                     <input
-                        id="website"
-                        name="_gotcha"
-                        type="text"
-                        aria-hidden="true"
-                        autocomplete="off"
-                        tabindex="-1"
-                        spellcheck="false"
+                        id="consent"
+                        name="consent"
+                        type="checkbox"
+                        required
+                        aria-required="true"
                     />
-                </div>
-
-                <div
-                    class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8"
-                >
-                    <div class="flex items-start gap-3">
-                        <input
-                            id="consent"
-                            name="consent"
-                            type="checkbox"
-                            required
-                            aria-required="true"
-                            class="mt-1 shrink-0 cursor-pointer accent-primary"
-                        />
-                        <label
-                            for="consent"
-                            class="text-xs sm:text-sm font-thin cursor-pointer select-none"
+                    <label for="consent">
+                        {t(lang, "contact.consentBefore")}
+                        <a
+                            href={getLocalizedPath(lang, "/datenschutz/")}
+                            target="_blank"
+                            rel="noopener noreferrer">{t(lang, "nav.datenschutz")}</a
                         >
-                            {t(lang, "contact.consentBefore")}
-                            <a
-                                href={lang === "en" ? "/en/datenschutz/" : "/datenschutz/"}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="text-primary underline">{t(lang, "nav.datenschutz")}</a
-                            >
-                            {t(lang, "contact.consentAfter")}
-                        </label>
-                    </div>
-
-                    <button class="btn btn-primary w-full sm:w-auto shrink-0" type="submit">
-                        {t(lang, "contact.submit")}
-                    </button>
+                        {t(lang, "contact.consentAfter")}
+                    </label>
                 </div>
-
-                <div id="form-success" class="text-sm font-thin hidden">
+                <button class="btn btn-primary btn-block-sm" type="submit">
+                    {t(lang, "contact.submit")}
+                </button>
+                <p id="form-success" class="mono status hidden" role="status">
                     {t(lang, "contact.success")}
-                </div>
-            </form>
-
-            <aside
-                class="order-1 flex h-full flex-col items-center justify-center gap-6 border border-border bg-background p-8 text-center scrolling-section lg:order-2"
-            >
-                <div class="relative h-56 w-56 select-none">
-                    <Image
-                        src={profileImage}
-                        alt="Jannik Menzel"
-                        loading="lazy"
-                        decoding="async"
-                        draggable={false}
-                        class="h-56 w-56 rounded-full object-cover"
-                    />
-                    <div class="absolute inset-0 rounded-full" aria-hidden="true"></div>
-                </div>
-                <div>
-                    <h3 class="text-lg font-semibold">Jannik Menzel</h3>
-                    <p class="mt-2 text-sm text-muted-foreground">
-                        {t(lang, "contact.profile.description")}
-                    </p>
-                </div>
-                <a
-                    href="#"
-                    id="contact-email-link"
-                    data-user="kontakt"
-                    data-domain="jannikmenzel.me"
-                    class="btn btn-primary w-full"
-                >
-                    {t(lang, "contact.profile.cta")}
-                </a>
-            </aside>
-        </div>
-
-        <script>
-            const contactEmailLink = document.getElementById("contact-email-link");
-            if (contactEmailLink instanceof HTMLAnchorElement) {
-                const user = contactEmailLink.dataset.user;
-                const domain = contactEmailLink.dataset.domain;
-                if (user && domain) {
-                    contactEmailLink.href = `mailto:${user}@${domain}`;
-                }
-            }
-
-            const messageField = document.getElementById("message");
-            const form = document.getElementById("contact-form") as HTMLFormElement | null;
-            const submitBtn = form?.querySelector(
-                'button[type="submit"]'
-            ) as HTMLButtonElement | null;
-            const successMsg = document.getElementById("form-success");
-            const honeypotField = document.getElementById("website") as HTMLInputElement | null;
-            const consentField = document.getElementById("consent") as HTMLInputElement | null;
-            let formStartedAt = Date.now();
-
-            if (messageField) {
-                messageField.addEventListener("input", () => {
-                    messageField.style.height = "auto";
-                    messageField.style.height = messageField.scrollHeight + "px";
-                });
-            }
-
-            if (form && submitBtn && successMsg) {
-                const sendingText = form.getAttribute("data-sending") || "Sending...";
-                const errorPrefix = form.getAttribute("data-error-prefix") || "Error: ";
-                const errorGeneric =
-                    form.getAttribute("data-error-generic") ||
-                    "Something went wrong. Please try again.";
-
-                const showMessage = (text: string) => {
-                    successMsg.textContent = text;
-                    successMsg.classList.remove("hidden");
-                    setTimeout(() => {
-                        successMsg.classList.add("hidden");
-                    }, 5000);
-                };
-
-                form.addEventListener("submit", async (e) => {
-                    e.preventDefault();
-
-                    if (honeypotField && honeypotField.value.trim()) {
-                        return;
-                    }
-
-                    if (consentField && !consentField.checked) {
-                        showMessage(errorGeneric);
-                        return;
-                    }
-
-                    const formData = new FormData(form);
-                    formData.set("elapsed", String(Date.now() - formStartedAt));
-
-                    const originalText = submitBtn.textContent;
-
-                    submitBtn.textContent = sendingText;
-                    submitBtn.disabled = true;
-
-                    try {
-                        const response = await fetch(form.action, {
-                            method: "POST",
-                            body: new URLSearchParams(
-                                formData as unknown as Record<string, string>
-                            ),
-                        });
-
-                        const data = await response.json().catch(() => null);
-
-                        if (response.ok && data?.success) {
-                            form.reset();
-                            formStartedAt = Date.now();
-                            showMessage(form.getAttribute("data-success") || "Thank you!");
-                        } else if (data?.message) {
-                            showMessage(errorPrefix + data.message);
-                        } else {
-                            showMessage(errorGeneric);
-                        }
-                    } catch {
-                        showMessage(errorGeneric);
-                    } finally {
-                        submitBtn.textContent = originalText;
-                        submitBtn.disabled = false;
-                    }
-                });
-            }
-        </script>
+                </p>
+            </div>
+        </form>
+        <aside class="profile panel">
+            <Image
+                src={profileImage}
+                alt="Jannik Menzel"
+                widths={[240, 480]}
+                sizes="14rem"
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                class="photo"
+            />
+            <div>
+                <h3>Jannik Menzel</h3>
+                <p class="bio">{t(lang, "contact.profile.description")}</p>
+            </div>
+            <a href="#" data-user="kontakt" data-domain="jannikmenzel.me" class="btn btn-primary">
+                {t(lang, "contact.profile.cta")}
+                <Icon name="lucide:mail" class="h-4 w-4" aria-hidden="true" />
+            </a>
+        </aside>
     </div>
 </section>
+
+<style>
+    .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 22.5rem;
+        gap: var(--space-m) var(--space-gutter);
+        align-items: stretch;
+    }
+
+    .form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-m) var(--space-s);
+    }
+
+    .wide {
+        grid-column: 1 / -1;
+    }
+
+    .field {
+        display: grid;
+        gap: 0.5rem;
+    }
+
+    .field label {
+        font-size: 0.9375rem;
+        font-weight: 600;
+    }
+
+    .field input,
+    .field textarea {
+        width: 100%;
+        min-height: 3rem;
+        padding: 0.75rem 0.875rem;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--foreground);
+        font: inherit;
+        font-size: 1rem;
+        transition:
+            border-color 0.2s,
+            box-shadow 0.2s;
+    }
+
+    .field textarea {
+        min-height: 9rem;
+        resize: none;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+        color: color-mix(in oklab, var(--muted-foreground) 80%, var(--background));
+    }
+
+    .field input:hover,
+    .field textarea:hover {
+        border-color: var(--muted-foreground);
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+        outline: none;
+        border-color: var(--red);
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--red) 22%, transparent);
+    }
+
+    .trap {
+        position: absolute;
+        left: -9999px;
+        width: 0;
+        height: 0;
+        overflow: hidden;
+    }
+
+    .consent {
+        display: flex;
+        flex: 1 1 20rem;
+        max-width: 46ch;
+        align-items: flex-start;
+        gap: 0.75rem;
+        font-size: 0.9375rem;
+    }
+
+    .consent input {
+        flex-shrink: 0;
+        width: 1.125rem;
+        height: 1.125rem;
+        margin-top: 0.2rem;
+        accent-color: var(--red);
+        cursor: pointer;
+    }
+
+    .consent label {
+        cursor: pointer;
+    }
+
+    .consent a {
+        text-decoration: underline;
+    }
+
+    .consent a:hover {
+        color: var(--accent);
+    }
+
+    .submit {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-s) var(--space-m);
+        padding-top: var(--space-m);
+        border-top: 1px solid var(--border);
+    }
+
+    .submit .btn {
+        margin-left: auto;
+    }
+
+    .status {
+        flex-basis: 100%;
+        margin: 0;
+        color: var(--muted-foreground);
+    }
+
+    .profile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+        height: 100%;
+        padding: var(--space-m);
+        text-align: center;
+    }
+
+    .profile :global(.photo) {
+        width: 14rem;
+        height: 14rem;
+        border-radius: 50%;
+        object-fit: cover;
+        user-select: none;
+    }
+
+    .profile h3 {
+        margin: 0;
+        font-size: 1.375rem;
+        font-weight: 700;
+    }
+
+    .bio {
+        margin: 0.5rem 0 0;
+        color: var(--muted-foreground);
+    }
+
+    .profile .btn {
+        width: 100%;
+    }
+
+    @media (max-width: 900px) {
+        .grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .profile {
+            order: -1;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .form {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+</style>
+
+<script>
+    const messageField = document.getElementById("message");
+    const form = document.getElementById("contact-form") as HTMLFormElement | null;
+    const submitBtn = form?.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+    const successMsg = document.getElementById("form-success");
+    const honeypotField = document.getElementById("website") as HTMLInputElement | null;
+    const consentField = document.getElementById("consent") as HTMLInputElement | null;
+    let formStartedAt = Date.now();
+
+    if (messageField) {
+        messageField.addEventListener("input", () => {
+            messageField.style.height = "auto";
+            messageField.style.height = messageField.scrollHeight + "px";
+        });
+    }
+
+    if (form && submitBtn && successMsg) {
+        const sendingText = form.getAttribute("data-sending") || "Sending...";
+        const errorPrefix = form.getAttribute("data-error-prefix") || "Error: ";
+        const errorGeneric =
+            form.getAttribute("data-error-generic") || "Something went wrong. Please try again.";
+
+        const showMessage = (text: string) => {
+            successMsg.textContent = text;
+            successMsg.classList.remove("hidden");
+            setTimeout(() => {
+                successMsg.classList.add("hidden");
+            }, 5000);
+        };
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            if (honeypotField && honeypotField.value.trim()) {
+                return;
+            }
+
+            if (consentField && !consentField.checked) {
+                showMessage(errorGeneric);
+                return;
+            }
+
+            const formData = new FormData(form);
+            formData.set("elapsed", String(Date.now() - formStartedAt));
+
+            const originalText = submitBtn.textContent;
+
+            submitBtn.textContent = sendingText;
+            submitBtn.disabled = true;
+
+            try {
+                const response = await fetch(form.action, {
+                    method: "POST",
+                    body: new URLSearchParams(formData as unknown as Record<string, string>),
+                });
+
+                const data = await response.json().catch(() => null);
+
+                if (response.ok && data?.success) {
+                    form.reset();
+                    formStartedAt = Date.now();
+                    showMessage(form.getAttribute("data-success") || "Thank you!");
+                } else if (data?.message) {
+                    showMessage(errorPrefix + data.message);
+                } else {
+                    showMessage(errorGeneric);
+                }
+            } catch {
+                showMessage(errorGeneric);
+            } finally {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+    }
+</script>
