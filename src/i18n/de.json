@@ -132,18 +132,18 @@
         },
         "openSource": {
             "midnight": {
-                "type": "Desktop- und Android-Apps",
-                "preview": "Midas und Midnight nebeneinander",
-                "description": "Lokale Apps für Finanzen und Buchhaltung. Midas verwaltet Konten, Ausgaben und Depot, Midnight Rechnungen, Zeiterfassung und Steuerschätzung für Freelancer. Alle Daten bleiben lokal, ein MCP-Server macht beide für KI-Assistenten steuerbar."
+                "type": "Desktop- und Android-App",
+                "preview": "Übersicht in Midnight",
+                "description": "Lokale Buchhaltung für Freelancer mit Rechnungen, Zeiterfassung und Steuerschätzung. Alle Daten bleiben lokal, ein MCP-Server macht die App für KI-Assistenten steuerbar."
+            },
+            "midas": {
+                "type": "Desktop- und Android-App",
+                "preview": "Übersicht in Midas",
+                "description": "Lokale App für private Finanzen. Midas verwaltet Konten, Ausgaben und Depot. Alle Daten bleiben lokal, ein MCP-Server macht die App für KI-Assistenten steuerbar."
             },
             "vortix": {
                 "type": "CLI-Tool",
                 "description": "Lokales CLI, das statische Websites auf Performance, Sicherheit, Barrierefreiheit, SEO und Datenschutz prüft. Auch in CI-Pipelines."
-            },
-            "sveltiaRbac": {
-                "type": "CMS-Erweiterung",
-                "preview": "Seite „Pricing“ im Editor von Sveltia CMS",
-                "description": "Serverseitig erzwungene, rollenbasierte Bearbeitungsrechte für Sveltia CMS auf GitLab. Ein Pre-Receive-Hook lehnt jeden Push ab, der die edit_roles einer Datei verletzt, und zwar nicht nur in der CMS-Oberfläche, sondern auch bei einem direkten git push."
             }
         }
     },

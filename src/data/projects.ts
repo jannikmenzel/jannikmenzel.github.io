@@ -18,7 +18,15 @@ export interface OpenSourceProject {
 export const openSourceProjects: OpenSourceProject[] = [
     {
         id: "midnight",
-        title: "Midnight + Midas",
+        title: "Midnight",
+        year: "2026",
+        license: "AGPL-3.0",
+        repo: "https://github.com/jannikmenzel/mid",
+        links: [{ kind: "releases", href: "https://mid.jannikmenzel.me/" }],
+    },
+    {
+        id: "midas",
+        title: "Midas",
         year: "2026",
         license: "AGPL-3.0",
         repo: "https://github.com/jannikmenzel/mid",
@@ -32,13 +40,5 @@ export const openSourceProjects: OpenSourceProject[] = [
         repo: "https://github.com/jannikmenzel/vortix-cli",
         install: "npm install -D vortix-cli",
         links: [{ kind: "npm", href: "https://www.npmjs.com/package/vortix-cli" }],
-    },
-    {
-        id: "sveltiaRbac",
-        title: "Sveltia RBAC",
-        year: "2026",
-        license: "MIT",
-        repo: "https://github.com/jannikmenzel/sveltia-rbac",
-        links: [],
     },
 ];
