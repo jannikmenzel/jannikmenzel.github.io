@@ -15,8 +15,9 @@
     "failOn": "error",
     "ignore": [
         {
-            "id": "GHSA-fc5q-39xc-vjpf",
-            "reason": "kein Fix für picomatch verfügbar",
+            "check": "security.dependency-vulnerabilities",
+            "match": "/^(css-select|domutils|svgo):/",
+            "reason": "svgo nutzt noch css-select 6, nur beim Build",
             "until": "2027-01-31"
         }
     ]
