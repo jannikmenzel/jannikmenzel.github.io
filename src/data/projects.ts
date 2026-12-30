@@ -33,6 +33,22 @@ export const openSourceProjects: OpenSourceProject[] = [
         links: [{ kind: "releases", href: "https://mid.jannikmenzel.me/" }],
     },
     {
+        id: "midori",
+        title: "Midori",
+        year: "2026",
+        license: "AGPL-3.0",
+        repo: "https://github.com/jannikmenzel/mid",
+        links: [{ kind: "releases", href: "https://mid.jannikmenzel.me/" }],
+    },
+    {
+        id: "midashi",
+        title: "Midashi",
+        year: "2026",
+        license: "AGPL-3.0",
+        repo: "https://github.com/jannikmenzel/mid",
+        links: [{ kind: "releases", href: "https://mid.jannikmenzel.me/" }],
+    },
+    {
         id: "vortix",
         title: "Vortix CLI",
         year: "2026",

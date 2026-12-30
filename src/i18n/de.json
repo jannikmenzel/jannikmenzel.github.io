@@ -125,7 +125,7 @@
         },
         "openSource": {
             "midnight": {
-                "type": "Desktop- und Android-App",
+                "type": "Desktop-App",
                 "preview": "Übersicht in Midnight",
                 "description": "Lokale Buchhaltung für Freelancer mit Rechnungen, Zeiterfassung und Steuerschätzung. Alle Daten bleiben lokal, ein MCP-Server macht die App für KI-Assistenten steuerbar."
             },
@@ -133,6 +133,16 @@
                 "type": "Desktop- und Android-App",
                 "preview": "Übersicht in Midas",
                 "description": "Lokale App für private Finanzen. Midas verwaltet Konten, Ausgaben und Depot. Alle Daten bleiben lokal, ein MCP-Server macht die App für KI-Assistenten steuerbar."
+            },
+            "midori": {
+                "type": "Desktop- und Android-App",
+                "preview": "Übersicht in Midori",
+                "description": "Lokales Tagebuch für Ernährung, Fitness und Schlaf. Midori zeigt Kalorien, Nährstoffe, Gewicht und Workouts an einem Ort. Alle Daten bleiben lokal, ein MCP-Server macht die App für KI-Assistenten steuerbar."
+            },
+            "midashi": {
+                "type": "Desktop- und Android-App",
+                "preview": "Übersicht in Midashi",
+                "description": "Lokale App für Notizen, Aufgaben und Projekte. Midashi verknüpft Seiten und zeigt sie als Tabelle, Board oder Kalender. Alle Daten bleiben lokal, ein MCP-Server macht die App für KI-Assistenten steuerbar."
             },
             "vortix": {
                 "type": "CLI-Tool",

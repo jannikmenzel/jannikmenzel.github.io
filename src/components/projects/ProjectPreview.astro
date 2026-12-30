@@ -4,6 +4,8 @@ import type { ImageMetadata } from "astro";
 import { getLangFromUrl, t } from "../../i18n/ui";
 import midnightOverview from "../../images/projects/midnight-overview.webp";
 import midasOverview from "../../images/projects/midas-overview.webp";
+import midoriOverview from "../../images/projects/midori-overview.webp";
+import midashiOverview from "../../images/projects/midashi-overview.webp";
 
 interface Props {
     id: string;
@@ -16,6 +18,8 @@ const sizes = "(min-width: 901px) 55vw, 92vw";
 const screens: Record<string, ImageMetadata> = {
     midnight: midnightOverview,
     midas: midasOverview,
+    midori: midoriOverview,
+    midashi: midashiOverview,
 };
 
 const vortixCategories = [
