@@ -186,9 +186,5 @@
         "title": "Page not found",
         "description": "The requested page does not exist or has been moved.",
         "backToHome": "Back to Home"
-    },
-    "statement": {
-        "text": "Perfection is achieved not when there is nothing more to add, but when there is nothing left to take away.",
-        "author": "Antoine de Saint-Exupéry"
     }
 }

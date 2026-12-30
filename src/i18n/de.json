@@ -186,9 +186,5 @@
         "title": "Seite nicht gefunden",
         "description": "Die angeforderte Seite existiert nicht oder wurde verschoben.",
         "backToHome": "Zurück zur Startseite"
-    },
-    "statement": {
-        "text": "Perfektion ist nicht dann erreicht, wenn es nichts mehr hinzuzufügen gibt, sondern wenn man nichts mehr weglassen kann.",
-        "author": "Antoine de Saint-Exupéry"
     }
 }
